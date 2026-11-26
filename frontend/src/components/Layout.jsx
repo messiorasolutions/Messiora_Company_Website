@@ -1,13 +1,19 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import Navbar from './Navbar';
 import Footer from './Footer';
+import ScrollParticles from './ScrollParticles';
 
 const Layout = () => {
+    const location = useLocation();
+    const isHome = location.pathname === '/';
+
     return (
-        <div className="flex flex-col min-h-screen bg-black-900 text-silver-300">
+        <div className="min-h-screen bg-[#0a0a0b] relative">
+            {/* Full-page 3D scroll-driven particles (only on home for perf) */}
+            {isHome && <ScrollParticles />}
             <Navbar />
-            <main className="flex-grow">
+            <main>
                 <Outlet />
             </main>
             <Footer />

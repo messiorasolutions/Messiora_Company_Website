@@ -1,204 +1,311 @@
-import React from 'react';
+import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { FiArrowRight, FiCode, FiSmartphone, FiCpu, FiGlobe, FiDatabase, FiCloud, FiCheckCircle, FiHeadphones } from 'react-icons/fi';
-import mainVideo from '../assets/main.mp4';
-import mainImage from '../assets/image.png';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import {
+  FiArrowRight,
+  FiArrowUpRight,
+  FiCpu,
+  FiSettings,
+  FiCode,
+  FiTrendingUp,
+  FiServer,
+  FiHardDrive,
+  FiZap,
+  FiLayers,
+  FiActivity,
+  FiCheck,
+} from 'react-icons/fi';
+import GlobalPresence from '../components/GlobalPresence';
+import ClientLogos from '../components/ClientLogos';
+import HomeServicesList from '../components/HomeServicesList';
 
-const Home = () => {
-    const fadeInUp = {
-        hidden: { opacity: 0, y: 50 },
-        visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } }
-    };
+/* ─── Smooth fade-in wrapper ─── */
+const FadeIn = ({ children, className = '', delay = 0, y = 30 }) => (
+  <motion.div
+    initial={{ opacity: 0, y }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true, amount: 0.15 }}
+    transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
+    className={className}
+  >
+    {children}
+  </motion.div>
+);
 
-    const staggerContainer = {
-        hidden: { opacity: 0 },
-        visible: { opacity: 1, transition: { staggerChildren: 0.2 } }
-    };
+/* ─── Mouse-tracking Spotlight Card ─── */
+function SpotlightCard({ children, className = '' }) {
+  const cardRef = useRef(null);
+  const [pos, setPos] = useState({ x: 0, y: 0 });
+  const [opacity, setOpacity] = useState(0);
 
-    const services = [
-        { icon: <FiCode size={36} />, title: 'Web Development', desc: 'Build fast and modern websites and web apps that work smoothly and can grow with your business.' },
-        { icon: <FiDatabase size={36} />, title: 'Point of Sales (POS) Systems', desc: 'Build easy-to-use POS systems for stores and shops to manage sales and stock faster.' },
-        { icon: <FiSmartphone size={36} />, title: 'Mobile Apps', desc: 'Create mobile apps for Android and iOS that are easy to use and help you connect with your users.' },
-        { icon: <FiGlobe size={36} />, title: 'MVP Development', desc: 'Quickly build simple versions of your product so you can test your idea and launch faster.' },
-        { icon: <FiCpu size={36} />, title: 'Business Automation Tools', desc: 'Create tools that automate repetitive jobs to save you time and make your business more efficient.' },
-        { icon: <FiCloud size={36} />, title: 'Custom Software Solutions', desc: 'Develop special software made exactly for your business needs to solve specific problems.' }
-    ];
+  const handleMouseMove = (e) => {
+    if (!cardRef.current) return;
+    const rect = cardRef.current.getBoundingClientRect();
+    setPos({ x: e.clientX - rect.left, y: e.clientY - rect.top });
+  };
 
-    return (
-        <div className="w-full bg-neutral-900 text-white min-h-screen">
-            {/* Hero Section with Video Background */}
-            <section className="relative h-screen flex items-center justify-center overflow-hidden">
-                <div className="absolute inset-0 z-0">
-                    <video
-                        autoPlay
-                        loop
-                        muted
-                        playsInline
-                        className="w-full h-full object-cover opacity-40"
-                    >
-                        {/* A stunning abstract technology video - opting for something blue-ish/dark */}
-                        <source src={mainVideo} type="video/mp4" />
-                        Your browser does not support the video tag.
-                    </video>
-                    {/* Gradient Overlay for better readability */}
-                    <div className="absolute inset-0 bg-gradient-to-b from-transparent to-neutral-950"></div>
-                </div>
+  return (
+    <motion.div
+      ref={cardRef}
+      onMouseMove={handleMouseMove}
+      onMouseEnter={() => setOpacity(1)}
+      onMouseLeave={() => setOpacity(0)}
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      className={`relative overflow-hidden rounded-3xl border border-white/[0.08] bg-neutral-900/80 backdrop-blur-md transition-colors duration-300 hover:border-white/25 ${className}`}
+    >
+      <div
+        className="pointer-events-none absolute -inset-px transition-opacity duration-300"
+        style={{
+          opacity,
+          background: `radial-gradient(480px circle at ${pos.x}px ${pos.y}px, rgba(255, 255, 255, 0.09), transparent 60%)`,
+        }}
+      />
+      <div className="relative z-10 h-full">{children}</div>
+    </motion.div>
+  );
+}
 
-                <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                    <motion.div initial="hidden" animate="visible" variants={fadeInUp}>
-                        <h1 className="text-4xl md:text-6xl font-black mb-6 tracking-tight text-white drop-shadow-2xl uppercase">
-                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-blue-600">
-                                Engineering
-                            </span> <br /> Your Digital Future
-                        </h1>
-                        <p className="mt-6 text-xl text-gray-300 max-w-3xl mx-auto mb-10 font-light">
-                            MESSIORA is that builds high-quality IT solutions. We use modern Technologies, clean and beautiful designs, and strong systems to help grow your business faster.
-                        </p>
-                        <div className="flex justify-center flex-wrap gap-6">
-                            <Link to="/contact">
-                                <motion.button
-                                    whileHover={{ scale: 1.05 }}
-                                    whileTap={{ scale: 0.95 }}
-                                    className="px-6 py-2.5 bg-gradient-to-r from-sky-500 to-blue-600 text-white text-sm font-bold rounded-full shadow-[0_0_20px_rgba(56,189,248,0.4)] hover:shadow-[0_0_30px_rgba(56,189,248,0.6)] transition-all duration-300"
-                                >
-                                    Get Started
-                                </motion.button>
-                            </Link>
-                            <Link to="/portfolio">
-                                <motion.button
-                                    whileHover={{ scale: 1.05 }}
-                                    whileTap={{ scale: 0.95 }}
-                                    className="px-6 py-2.5 bg-transparent border border-gray-400 hover:border-sky-500 text-white text-sm font-bold rounded-full hover:bg-neutral-800 transition-colors duration-300"
-                                >
-                                    View Our Work
-                                </motion.button>
-                            </Link>
+/* ─── Animated signal bars ─── */
+function SignalBars() {
+  return (
+    <div className="flex items-end gap-1.5 h-10 mt-6 opacity-80">
+      {[40, 75, 55, 95, 65, 85, 50, 90, 70, 100, 60, 80].map((h, i) => (
+        <motion.div
+          key={i}
+          className="w-1.5 rounded-full bg-gradient-to-t from-neutral-600 to-white"
+          animate={{ height: [`${h * 0.45}%`, `${h}%`, `${h * 0.55}%`] }}
+          transition={{
+            duration: 1.6 + (i % 4) * 0.3,
+            repeat: Infinity,
+            repeatType: 'reverse',
+            delay: i * 0.08,
+          }}
+        />
+      ))}
+    </div>
+  );
+}
 
-                        </div>
-                    </motion.div>
-                </div>
-            </section>
+/* ─── Section divider line ─── */
+function SectionDivider() {
+  return (
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="h-px bg-gradient-to-r from-transparent via-neutral-700/60 to-transparent" />
+    </div>
+  );
+}
 
-            {/* Services Preview */}
-            <section className="py-24 relative z-10">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <motion.div
-                        initial="hidden"
-                        whileInView="visible"
-                        viewport={{ once: true, amount: 0.2 }}
-                        variants={fadeInUp}
-                        className="text-center mb-16"
-                    >
-                        <h2 className="text-3xl md:text-4xl font-black text-white mb-4">What We Do</h2>
-                        <div className="w-24 h-1 bg-gradient-to-r from-sky-500 to-blue-600 mx-auto mt-6 rounded-full"></div>
-                    </motion.div>
+/* ─── MAIN HOME COMPONENT ─── */
+export default function Home() {
+  const heroRef = useRef(null);
+  const { scrollYProgress } = useScroll();
 
-                    <motion.div
-                        initial="hidden"
-                        whileInView="visible"
-                        viewport={{ once: true, amount: 0.1 }}
-                        variants={staggerContainer}
-                        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-                    >
-                        {services.map((srv, idx) => (
-                            <motion.div
-                                key={idx}
-                                variants={fadeInUp}
-                                whileHover={{ y: -10 }}
-                                className="p-8 bg-neutral-800/50 backdrop-blur-md border border-neutral-700/50 rounded-2xl shadow-xl hover:shadow-sky-500/10 transition-all duration-300 group"
-                            >
-                                <div className="text-sky-500 mb-6 bg-neutral-900 w-16 h-16 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shadow-inner">
-                                    {srv.icon}
-                                </div>
-                                <h4 className="text-xl font-bold text-white mb-3 group-hover:text-sky-400 transition-colors">{srv.title}</h4>
-                                <p className="text-gray-400 mb-6 leading-relaxed">{srv.desc}</p>
-                                <Link to="/services" className="text-sky-500 hover:text-sky-400 font-semibold inline-flex items-center group/link">
-                                    Learn More <FiArrowRight className="ml-2 group-hover/link:translate-x-1 transition-transform" />
-                                </Link>
-                            </motion.div>
-                        ))}
-                    </motion.div>
-                </div>
-            </section>
+  // Parallax transforms
+  const heroOpacity = useTransform(scrollYProgress, [0, 0.15], [1, 0]);
+  const heroScale = useTransform(scrollYProgress, [0, 0.15], [1, 0.95]);
 
-            {/* About Preview */}
-            <section className="py-16 bg-neutral-950 relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-sky-600/10 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/3 pointer-events-none"></div>
-                <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-blue-600/10 rounded-full blur-[100px] translate-y-1/3 -translate-x-1/3 pointer-events-none"></div>
+  const stackLayers = [
+    {
+      step: '01',
+      title: 'Hardware & Embedded',
+      desc: 'Custom PCBs, embedded controllers, and ruggedized edge devices engineered for real-world reliability.',
+    },
+    {
+      step: '02',
+      title: 'Industrial Control & IoT',
+      desc: 'PLC, SCADA, and real-time sensor telemetry connecting physical machinery to live operational dashboards.',
+    },
+    {
+      step: '03',
+      title: 'Enterprise Software & Cloud',
+      desc: 'Scalable web, mobile, and distributed backend platforms integrating your entire business ecosystem.',
+    },
+    {
+      step: '04',
+      title: 'AI & Intelligent Automation',
+      desc: 'Predictive models, computer vision, and autonomous workflows that continuously optimize performance.',
+    },
+  ];
 
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="flex flex-col lg:flex-row items-center gap-16">
-                        <motion.div
-                            initial={{ opacity: 0, x: -50 }}
-                            whileInView={{ opacity: 1, x: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.8 }}
-                            className="flex-1 w-full"
-                        >
-                            <div className="relative group flex items-center justify-center p-4">
-                                <div className="absolute inset-0 bg-blue-600/20 blur-[120px] rounded-full group-hover:bg-sky-500/30 transition-all duration-700 ease-in-out"></div>
-                                <img src={mainImage} alt="Technology Integration" className="relative z-10 w-full max-w-lg h-auto object-contain rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/5 group-hover:scale-105 group-hover:-translate-y-2 transition-all duration-700 ease-out" />
-                            </div>
-                        </motion.div>
+  return (
+    <div className="w-full bg-transparent text-white min-h-screen overflow-x-hidden relative z-10">
+      {/* =================== HERO SECTION =================== */}
+      <motion.section
+        ref={heroRef}
+        style={{ opacity: heroOpacity, scale: heroScale }}
+        className="relative min-h-screen flex flex-col justify-center pt-20 pb-16 overflow-hidden"
+      >
+        {/* Subtle Ambient Lighting Effect Behind Left Sphere */}
+        <div
+          className="pointer-events-none absolute top-1/2 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[560px] rounded-full blur-[160px]"
+          style={{ background: 'radial-gradient(circle, rgba(56,189,248,0.1), transparent 70%)' }}
+        />
 
-                        <motion.div
-                            initial={{ opacity: 0, x: 50 }}
-                            whileInView={{ opacity: 1, x: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.8 }}
-                            className="flex-1"
-                        >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
+          <div className="lg:ml-auto lg:w-[52%] text-center lg:text-left">
+            <motion.h1
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+              className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.06] text-white"
+              style={{ fontFamily: 'var(--font-display)' }}
+            >
+              Intelligent Systems.{' '}
+              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-white via-sky-200 to-blue-400">
+                Built to Scale.
+              </span>
+            </motion.h1>
 
-                            <h3 className="text-2xl md:text-3xl font-black text-white mb-5 leading-tight uppercase">Building The Future <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-blue-600">With Accuracy and Care</span></h3>
-                            <p className="text-gray-400 text-sm mb-7 leading-relaxed font-light max-w-lg">
-                                We are a team of engineers building MESSIORA. We create applications with strong focus on design and performance. Our goal is to build products that help improve and transform markets.
-                            </p>
+            <motion.p
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              className="text-base sm:text-lg text-neutral-300 max-w-xl mx-auto lg:mx-0 mt-5 leading-relaxed"
+            >
+              Industrial automation, AI integration, and enterprise software crafted as one unified stack.
+            </motion.p>
 
-                            <div className="mb-10 w-full max-w-sm rounded-[24px] bg-gradient-to-br from-cyan-500/20 to-blue-600/20 p-px relative group">
-                                <div className="absolute inset-0 bg-gradient-to-r from-cyan-500 to-blue-600 opacity-0 group-hover:opacity-30 transition-opacity duration-700 blur"></div>
-
-                                <div className="relative bg-neutral-900 backdrop-blur-3xl p-7 rounded-[23px] border border-neutral-800/80">
-                                    <div className="flex items-center gap-5 mb-5">
-                                        <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center shadow-[0_0_20px_rgba(6,182,212,0.4)]">
-                                            <FiHeadphones className="text-white text-2xl" />
-                                        </div>
-                                        <div>
-                                            <h4 className="text-4xl font-black text-white leading-none">24<span className="text-cyan-400">/</span>7</h4>
-                                            <span className="text-gray-400 text-xs font-black uppercase tracking-[0.2em]">Support</span>
-                                        </div>
-                                    </div>
-
-                                    <div className="space-y-3 mt-6 border-t border-neutral-800/60 pt-5">
-                                        <div className="flex items-center gap-3">
-                                            <FiCheckCircle className="text-cyan-400 text-base flex-shrink-0" />
-                                            <span className="text-gray-300 text-sm font-light">Engineering Team</span>
-                                        </div>
-                                        <div className="flex items-center gap-3">
-                                            <FiCheckCircle className="text-cyan-400 text-base flex-shrink-0" />
-                                            <span className="text-gray-300 text-sm font-light">System Monitoring</span>
-                                        </div>
-                                        <div className="flex items-center gap-3">
-                                            <FiCheckCircle className="text-cyan-400 text-base flex-shrink-0" />
-                                            <span className="text-gray-300 text-sm font-light">Fast Support & Fixes</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <Link to="/about">
-                                <motion.button
-                                    whileHover={{ x: 5 }}
-                                    className="inline-flex items-center text-white bg-neutral-800 hover:bg-neutral-700 px-6 py-2.5 rounded-full font-bold text-sm transition-all border border-neutral-700"
-                                >
-                                    Discover Our Mission <FiArrowRight className="ml-2 text-sky-500" />
-                                </motion.button>
-                            </Link>
-                        </motion.div>
-                    </div>
-                </div>
-            </section>
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-8 flex justify-center lg:justify-start"
+            >
+              <Link to="/contact">
+                <motion.button
+                  whileHover={{ scale: 1.04, boxShadow: '0 0 32px rgba(56,189,248,0.28)' }}
+                  whileTap={{ scale: 0.96 }}
+                  className="group inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-white text-neutral-950 font-semibold text-sm hover:bg-neutral-200 shadow-[0_0_24px_rgba(56,189,248,0.18)] transition-all duration-300 cursor-pointer"
+                >
+                  Start a Project
+                  <FiArrowRight className="group-hover:translate-x-1 transition-transform" />
+                </motion.button>
+              </Link>
+            </motion.div>
+          </div>
         </div>
-    );
-};
+      </motion.section>
 
-export default Home;
+      {/* =================== CLIENT LOGOS MARQUEE =================== */}
+      <ClientLogos />
+
+      {/* =================== SERVICES EDITORIAL LIST =================== */}
+      <HomeServicesList />
+
+      <SectionDivider />
+
+      {/* =================== WHY MESSIORA (MINIMAL EDITORIAL) =================== */}
+      <section className="py-16 sm:py-24 relative overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="lg:pl-72 xl:pl-80">
+            {/* Top Statement */}
+            <FadeIn className="mb-10 sm:mb-12 max-w-2xl">
+            <span className="text-xs font-semibold uppercase tracking-[0.28em] text-sky-400/90 mb-3 block">
+              Why MESSIORA
+            </span>
+            <h2
+              className="text-3xl sm:text-5xl font-bold tracking-tight text-white mb-4 leading-[1.08]"
+              style={{ fontFamily: 'var(--font-display)' }}
+            >
+              One Partner.{' '}
+              <span className="text-neutral-400">Zero Handoffs.</span>
+            </h2>
+            <p className="text-neutral-400 text-sm sm:text-base leading-relaxed">
+              Software, automation, and hardware engineered together as one unified system.
+            </p>
+          </FadeIn>
+
+          {/* Clean Minimal List Below */}
+          <div className="border-t border-white/[0.1]">
+            {[
+              {
+                num: '01',
+                title: 'Web, CRM, POS & Hardware',
+                desc: 'Everything built and connected under one roof.',
+              },
+              {
+                num: '02',
+                title: 'Island-Wide & Global Delivery',
+                desc: 'Serving enterprises locally and internationally.',
+              },
+              {
+                num: '03',
+                title: 'Security & R&D Driven',
+                desc: 'Engineered for speed, reliability, and scale.',
+              },
+              {
+                num: '04',
+                title: '24/7 Post-Launch Support',
+                desc: 'Dedicated support long after your system goes live.',
+              },
+            ].map((item, i) => (
+              <FadeIn key={item.num} delay={i * 0.06}>
+                <div className="border-b border-white/[0.08] py-4 sm:py-5 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-6">
+                  <div className="flex items-baseline gap-4">
+                    <span className="text-xs font-mono font-bold text-sky-400/80">
+                      {item.num}
+                    </span>
+                    <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight">
+                      {item.title}
+                    </h3>
+                  </div>
+                  <p className="text-xs sm:text-sm text-neutral-400 sm:text-right pl-8 sm:pl-0">
+                    {item.desc}
+                  </p>
+                </div>
+              </FadeIn>
+            ))}
+          </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =================== OUR PRESENCE (WORLD MAP) =================== */}
+      <GlobalPresence />
+
+      {/* =================== CTA =================== */}
+      <section className="py-20 sm:py-28 relative overflow-hidden">
+        <div
+          className="pointer-events-none absolute inset-0 mx-auto w-[600px] h-[300px] rounded-full blur-[140px]"
+          style={{ background: 'radial-gradient(circle, rgba(255,255,255,0.06), transparent 70%)' }}
+        />
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+          <FadeIn>
+            <span className="text-xs font-semibold uppercase tracking-[0.28em] text-neutral-400 mb-4 block">
+              Let's Work Together
+            </span>
+            <h2
+              className="text-4xl sm:text-6xl font-bold tracking-tight text-white mb-5 leading-[1.08]"
+              style={{ fontFamily: 'var(--font-display)' }}
+            >
+              Have a project <span className="text-neutral-400">in mind?</span>
+            </h2>
+            <p className="text-neutral-400 text-sm sm:text-base max-w-md mx-auto mb-9 leading-relaxed">
+              Tell us what you need. We’ll help you build, launch, and grow it smoothly.
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-4">
+              <Link to="/contact">
+                <motion.button
+                  whileHover={{ scale: 1.04 }}
+                  whileTap={{ scale: 0.98 }}
+                  className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-white text-neutral-950 font-semibold text-sm hover:bg-neutral-200 transition-colors shadow-[0_0_40px_rgba(255,255,255,0.15)] cursor-pointer"
+                >
+                  Start a Project <FiArrowRight />
+                </motion.button>
+              </Link>
+              <Link
+                to="/portfolio"
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-white/15 bg-white/[0.04] hover:bg-white/[0.1] hover:border-white/30 text-white font-medium text-sm transition-all"
+              >
+                View Our Work
+              </Link>
+            </div>
+          </FadeIn>
+        </div>
+      </section>
+    </div>
+  );
+}

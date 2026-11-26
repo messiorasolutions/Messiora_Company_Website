@@ -1,150 +1,237 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { FiCode, FiSmartphone, FiCpu, FiLayout, FiGlobe, FiDatabase, FiCloud, FiCheckCircle, FiArrowRight } from 'react-icons/fi';
+import { motion, AnimatePresence } from 'framer-motion';
+import { FiArrowRight } from 'react-icons/fi';
+import PageHeader from '../components/PageHeader';
 
-const Services = () => {
-    const [services, setServices] = useState([]);
+const SERVICES = [
+  {
+    id: 1,
+    title: 'AI-Integrated Solutions & Intelligent Automation',
+    short: 'Practical machine learning, computer vision, and automated workflows tailored to your daily operations.',
+    features: [
+      'Custom ML & predictive models',
+      'Computer vision & image analysis',
+      'Natural language & chat assistants',
+      'Automated document & data workflows',
+    ],
+  },
+  {
+    id: 2,
+    title: 'Industrial Automation & Smart Control Systems',
+    short: 'Reliable PLC, SCADA, and IoT sensor systems built for real-time monitoring and factory control.',
+    features: [
+      'PLC & SCADA system development',
+      'IoT device & sensor integration',
+      'Live operational dashboards',
+      'Automated quality inspection',
+    ],
+  },
+  {
+    id: 3,
+    title: 'Custom Software, Web & Mobile Development',
+    short: 'Fast, maintainable web platforms, mobile apps, and POS systems built around how your business works.',
+    features: [
+      'Full-stack web applications',
+      'iOS & Android mobile apps',
+      'Point of Sales (POS) systems',
+      'Custom APIs & rapid MVPs',
+    ],
+  },
+  {
+    id: 4,
+    title: 'Business Process Automation',
+    short: 'Remove manual bottlenecks by connecting your CRM, reporting, and repetitive back-office tasks.',
+    features: [
+      'CRM & ERP workflow sync',
+      'Automated reporting & alerts',
+      'Data & document processing',
+      'Scheduled task pipelines',
+    ],
+  },
+  {
+    id: 5,
+    title: 'Enterprise Solutions & System Integration',
+    short: 'Connect legacy software, cloud infrastructure, and third-party tools into one dependable system.',
+    features: [
+      'Legacy system modernization',
+      'Cloud architecture & migration',
+      'Third-party API integration',
+      'Access control & data pipelines',
+    ],
+  },
+  {
+    id: 6,
+    title: 'Hardware & Technology Solutions',
+    short: 'Custom embedded controllers, PCB design, and retail hardware deployed alongside our software.',
+    features: [
+      'Embedded controller systems',
+      'Custom PCB & circuit design',
+      'Retail POS & barcode hardware',
+      'Network & device setup',
+    ],
+  },
+  {
+    id: 7,
+    title: 'Digital Transformation & IT Consulting',
+    short: 'Clear technical roadmaps, architecture reviews, and hands-on guidance for growing teams.',
+    features: [
+      'Technology & product roadmaps',
+      'Cloud & DevOps strategy',
+      'Security & code audits',
+      'Infrastructure planning',
+    ],
+  },
+];
 
-    useEffect(() => {
-        const API = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+export default function Services() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const activeService = SERVICES[activeIndex];
 
-        const fetchServices = async () => {
-            try {
-                const res = await fetch(`${API}/api/services`);
-                const data = await res.json();
-                if (data.length > 0) {
-                    setServices(data);
-                } else {
-                    setStaticServices();
-                }
-            } catch (err) {
-                setStaticServices();
-            }
-        };
+  return (
+    <div className="pt-24 pb-20 w-full bg-[#0a0a0b] text-white min-h-screen relative overflow-hidden">
+      {/* Subtle Ambient Glow */}
+      <div className="absolute top-0 left-0 w-[600px] h-[600px] bg-sky-500/[0.04] rounded-full blur-[180px] pointer-events-none -translate-x-1/3 -translate-y-1/4" />
 
-        const setStaticServices = () => {
-            setServices([
-                {
-                    title: 'Web Development',
-                    icon: <FiCode size={40} />,
-                    description: 'Build fast and modern websites and web apps that work smoothly and can grow with your business.',
-                    features: ['Modern Websites', 'Web Applications', 'Responsive Design', 'High Performance']
-                },
-                {
-                    title: 'Point of Sales (POS) Systems',
-                    icon: <FiDatabase size={40} />,
-                    description: 'Build easy-to-use POS systems for stores and shops to manage sales and stock faster.',
-                    features: ['Inventory Management', 'Sales Tracking', 'Billing Systems', 'Branch Control']
-                },
-                {
-                    title: 'Mobile Apps',
-                    icon: <FiSmartphone size={40} />,
-                    description: 'Create mobile apps for Android and iOS that are easy to use and help you connect with your users.',
-                    features: ['Android & iOS Apps', 'User Friendly UI', 'Push Notifications', 'App Store Launch']
-                },
-                {
-                    title: 'MVP Development',
-                    icon: <FiGlobe size={40} />,
-                    description: 'Quickly build simple versions of your product so you can test your idea and launch faster.',
-                    features: ['Rapid Prototyping', 'Core Features Build', 'User Feedback Testing', 'Market Validation']
-                },
-                {
-                    title: 'Business Automation Tools',
-                    icon: <FiCpu size={40} />,
-                    description: 'Create tools that automate repetitive jobs to save you time and make your business more efficient.',
-                    features: ['Workflow Automation', 'Data Entry Tools', 'Task Scheduling', 'Process Optimization']
-                },
-                {
-                    title: 'Custom Software Solutions',
-                    icon: <FiCloud size={40} />,
-                    description: 'Develop special software made exactly for your business needs to solve specific problems.',
-                    features: ['Bespoke Software', 'Database Systems', 'API Integrations', 'Secure Architecture']
-                }
-            ]);
-        };
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <PageHeader
+          eyebrow="What We Offer"
+          title="Our"
+          highlight="Services"
+          className="mb-10"
+        />
 
-        fetchServices();
-    }, []);
-
-    const fadeInUp = {
-        hidden: { opacity: 0, y: 30 },
-        visible: { opacity: 1, y: 0, transition: { duration: 0.6 } }
-    };
-
-    const staggerContainer = {
-        hidden: { opacity: 0 },
-        visible: { opacity: 1, transition: { staggerChildren: 0.15 } }
-    };
-
-    return (
-        <div className="pt-32 pb-24 w-full bg-neutral-950 text-white min-h-screen relative overflow-hidden">
-            <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-blue-600/5 rounded-full blur-[150px] pointer-events-none"></div>
-
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                <motion.div
-                    initial="hidden"
-                    animate="visible"
-                    variants={fadeInUp}
-                    className="text-center mb-20"
+        {/* ── Clean Editorial Split View ── */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start mb-20">
+          {/* Left: Numbered Service List */}
+          <div className="lg:col-span-6 border-t border-white/[0.1]">
+            {SERVICES.map((svc, idx) => {
+              const isActive = idx === activeIndex;
+              const num = String(idx + 1).padStart(2, '0');
+              return (
+                <motion.button
+                  key={svc.id}
+                  type="button"
+                  onMouseEnter={() => setActiveIndex(idx)}
+                  onClick={() => setActiveIndex(idx)}
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{
+                    duration: 0.42,
+                    delay: idx * 0.06,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="group relative w-full text-left border-b border-white/[0.08] py-4 cursor-pointer transition-colors"
                 >
+                  {isActive && (
+                    <motion.div
+                      layoutId="servicesPageActiveBar"
+                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                      className="absolute left-0 top-0 bottom-0 w-0.5 bg-gradient-to-b from-sky-400 to-blue-500"
+                    />
+                  )}
 
-                    <h1 className="text-4xl md:text-5xl font-black mb-8 leading-none text-white">
-                        Our <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-blue-600"> Services</span>
-                    </h1>
-                    <p className="text-xl text-gray-400 max-w-3xl mx-auto">
-                        Architect innovative solutions that empower your growth.
-                    </p>
-                </motion.div>
+                  <div
+                    className={`flex items-baseline gap-4 transition-all duration-300 ${
+                      isActive ? 'pl-4 sm:pl-5' : 'pl-0 group-hover:pl-3'
+                    }`}
+                  >
+                    <span
+                      className={`text-xs font-mono font-bold tracking-widest transition-colors ${
+                        isActive ? 'text-sky-400' : 'text-neutral-600 group-hover:text-neutral-400'
+                      }`}
+                    >
+                      {num}
+                    </span>
+                    <span
+                      className={`text-sm sm:text-[15px] font-semibold tracking-tight transition-colors ${
+                        isActive ? 'text-white' : 'text-neutral-400 group-hover:text-neutral-200'
+                      }`}
+                    >
+                      {svc.title}
+                    </span>
+                  </div>
+                </motion.button>
+              );
+            })}
+          </div>
 
-                <motion.div
-                    initial="hidden"
-                    animate="visible"
-                    variants={staggerContainer}
-                    className="grid grid-cols-1 lg:grid-cols-2 gap-10"
+          {/* Right: Clean Minimal Editorial Detail (No Heavy Box) */}
+          <div className="lg:col-span-6 lg:sticky lg:top-28 lg:pl-10 lg:border-l lg:border-white/[0.08]">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeService.id}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <h2
+                  className="text-xl sm:text-2xl font-bold !text-white leading-snug mb-3"
+                  style={{ fontFamily: 'var(--font-display)' }}
                 >
-                    {services.map((srv, idx) => (
-                        <motion.div
-                            key={idx}
-                            variants={fadeInUp}
-                            whileHover={{ y: -8 }}
-                            className="bg-neutral-900 border border-neutral-800 p-10 rounded-3xl shadow-xl flex flex-col h-full hover:border-sky-500/30 transition-all group"
-                        >
-                            <div className="text-sky-500 mb-8 bg-neutral-950 w-20 h-20 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shadow-inner">
-                                {srv.icon}
-                            </div>
+                  {activeService.title}
+                </h2>
+                <p className="text-neutral-400 text-sm sm:text-base leading-relaxed mb-7">
+                  {activeService.short}
+                </p>
 
-                            <h3 className="text-2xl font-bold text-white mb-6 group-hover:text-sky-400 transition-colors">{srv.title}</h3>
-                            <p className="text-gray-400 text-lg mb-8 leading-relaxed font-light">{srv.description}</p>
+                <ul className="border-t border-white/[0.08]">
+                  {activeService.features.map((feat, i) => (
+                    <motion.li
+                      key={feat}
+                      initial={{ opacity: 0, x: -8 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ duration: 0.25, delay: i * 0.04, ease: [0.22, 1, 0.36, 1] }}
+                      className="border-b border-white/[0.07] py-3 text-sm text-neutral-300"
+                    >
+                      {feat}
+                    </motion.li>
+                  ))}
+                </ul>
 
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10 flex-grow">
-                                {(srv.features || []).map((feat, fidx) => (
-                                    <div key={fidx} className="flex items-center gap-3 text-gray-300">
-                                        <FiCheckCircle className="text-sky-500 flex-shrink-0" />
-                                        <span className="text-sm font-medium">{feat}</span>
-                                    </div>
-                                ))}
-                            </div>
-                        </motion.div>
-                    ))}
-                </motion.div>
-
-                <motion.div
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
-                    className="mt-24 text-center p-12 bg-neutral-900/50 border border-neutral-800 rounded-[40px] backdrop-blur-sm"
-                >
-                    <h3 className="text-2xl font-black text-white mb-4 italic">Need Something Bespoke?</h3>
-                    <p className="text-gray-400 text-lg max-w-2xl mx-auto mb-10">
-                        Tell us about your vision.
-                    </p>
-                    <Link to="/contact" className="inline-flex items-center gap-4 text-2xl font-black text-sky-500 hover:text-blue-500 transition-colors group">
-                        Start Your Journey <FiArrowRight className="group-hover:translate-x-3 transition-transform" />
-                    </Link>
-                </motion.div>
-            </div>
+                <div className="mt-7">
+                  <Link
+                    to="/contact"
+                    className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-white hover:text-sky-300 border-b border-white/25 hover:border-sky-300/60 pb-1 transition-colors group"
+                  >
+                    <span>Start a Project</span>
+                    <FiArrowRight className="group-hover:translate-x-1 transition-transform" size={13} />
+                  </Link>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
         </div>
-    );
-};
 
-export default Services;
+        {/* ── CTA ── */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="text-center relative overflow-hidden rounded-3xl border border-white/[0.08] bg-white/[0.02] p-10 sm:p-12"
+        >
+          <h3
+            className="text-2xl sm:text-3xl font-bold !text-white mb-3"
+            style={{ fontFamily: 'var(--font-display)' }}
+          >
+            Need a Custom Solution?
+          </h3>
+          <p className="text-neutral-400 text-sm sm:text-base max-w-2xl mx-auto mb-7 leading-relaxed">
+            Every business is unique. Tell us your challenge and we'll architect the perfect solution, from a simple automation to a full enterprise platform.
+          </p>
+          <Link to="/contact">
+            <motion.button
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
+              className="inline-flex items-center gap-2.5 px-8 py-3.5 bg-white hover:bg-neutral-200 text-neutral-950 font-semibold rounded-full transition-all text-sm cursor-pointer"
+            >
+              Start a Conversation <FiArrowRight />
+            </motion.button>
+          </Link>
+        </motion.div>
+      </div>
+    </div>
+  );
+}

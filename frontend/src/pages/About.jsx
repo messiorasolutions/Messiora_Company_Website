@@ -1,128 +1,288 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { FiTarget, FiEye, FiUsers, FiAward, FiBookOpen, FiCpu, FiTrendingUp } from 'react-icons/fi';
+import { FiArrowRight, FiCheckCircle, FiCode, FiShield, FiLayers, FiCpu, FiUser } from 'react-icons/fi';
+import messioraOfficeImg from '../assets/messiora-office.jpg';
 import t1 from '../assets/t1.jpeg';
 
-const About = () => {
-    const coreValues = [
-        { icon: <FiTarget size={36} />, title: 'Mission', desc: 'To build strong digital systems and software that help businesses grow faster.' },
-        { icon: <FiEye size={36} />, title: 'Vision', desc: 'To become a leader in digital innovation and reliable technology.' },
-        { icon: <FiUsers size={36} />, title: 'Culture', desc: 'A team of engineers and designers working together to create positive change.' }
-    ];
+const LEADERS = [
+  {
+    name: 'Leadership Member',
+    role: 'Co-Founder & Director',
+    location: 'Sri Lanka',
+    photo: null,
+    bio: 'Profile, experience, and academic credentials will be updated shortly.',
+    qualifications: [],
+  },
+  {
+    name: 'Sankalpa Lokuliyanage',
+    role: 'Founder & CEO',
+    location: 'SL · South Korea',
+    photo: t1,
+    bio: "Leading Messiora's cross-border technology strategy, enterprise architecture, and applied R&D across Sri Lanka and South Korea.",
+    qualifications: [
+      {
+        region: 'United Kingdom',
+        title: 'BSc. (Hons.) Computer Science',
+        detail: 'Specialized in Software Engineering · First Class',
+        icon: FiCode,
+      },
+      {
+        region: 'Singapore',
+        title: 'PGD in Cybersecurity',
+        detail: 'Batch Top Graduate',
+        icon: FiShield,
+      },
+      {
+        region: 'South Korea',
+        title: 'MSc in Software',
+        detail: 'Kyungpook National University (Ongoing)',
+        icon: FiLayers,
+      },
+      {
+        region: 'South Korea',
+        title: 'Software & Forest Engineering R&D',
+        detail: 'Applied Systems Research & Development',
+        icon: FiCpu,
+      },
+    ],
+  },
+];
 
-    const qualifications = [
-        { icon: <FiAward />, text: 'BSc. (Hons.) Computer Science specialized in Software Engineering, UK, First Class' },
-        { icon: <FiAward />, text: 'PGD in Cybersecurity, Singapore, Batch top' },
-        { icon: <FiAward />, text: <span>MSc in Software, Kyungpook national University, South Korea <span className="text-sky-400 font-bold">(ongoing)</span></span> },
-        { icon: <FiAward />, text: 'R&D in Software + Forest Engineering, South Korea' }
-    ];
+const FadeIn = ({ children, className = '', delay = 0 }) => (
+  <motion.div
+    initial={{ opacity: 0, y: 20 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true, amount: 0.15 }}
+    transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
+    className={className}
+  >
+    {children}
+  </motion.div>
+);
 
-    const fadeInUp = {
-        hidden: { opacity: 0, y: 30 },
-        visible: { opacity: 1, y: 0, transition: { duration: 0.6 } }
-    };
+export default function About() {
+  return (
+    <div className="pt-20 pb-16 w-full bg-[#0a0a0b] text-white min-h-screen relative overflow-hidden">
+      {/* Subtle Ambient Glow */}
+      <div
+        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[400px] rounded-full blur-[160px]"
+        style={{ background: 'radial-gradient(circle, rgba(56,189,248,0.06), transparent 70%)' }}
+      />
 
-    return (
-        <div className="pt-32 pb-24 w-full bg-neutral-950 text-white min-h-screen relative overflow-hidden">
-            {/* Background elements */}
-            <div className="absolute top-0 right-0 w-full h-[600px] bg-gradient-to-b from-sky-600/10 to-transparent pointer-events-none"></div>
+      {/* =================== DARK MAIN SECTION (COLLAGE + STORY) =================== */}
+      <section className="pt-4 pb-10 sm:pt-6 sm:pb-12 bg-[#0a0a0b] relative z-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+            {/* Left: Single Architectural Editorial Visual */}
+            <FadeIn className="lg:col-span-6">
+              <div className="relative max-w-md mx-auto">
+                {/* Offset Asymmetric Wireframe Frame */}
+                <div className="pointer-events-none absolute inset-0 translate-x-4 translate-y-4 rounded-tl-[84px] rounded-br-[84px] rounded-tr-2xl rounded-bl-2xl border border-sky-400/20 bg-sky-500/[0.02]" />
 
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                <motion.div
-                    initial="hidden"
-                    animate="visible"
-                    variants={fadeInUp}
-                    className="text-center mb-24"
+                {/* Subtle Top-Left Architectural Dot Grid Accent */}
+                <div
+                  className="pointer-events-none absolute -top-5 -left-5 w-28 h-28 opacity-35 -z-10"
+                  style={{
+                    backgroundImage: 'radial-gradient(rgba(255,255,255,0.45) 1px, transparent 1px)',
+                    backgroundSize: '12px 12px',
+                  }}
+                />
+
+                {/* Main Sculpted Asymmetric Image Container */}
+                <div className="relative overflow-hidden rounded-tl-[84px] rounded-br-[84px] rounded-tr-2xl rounded-bl-2xl border border-white/[0.14] bg-neutral-950 shadow-[0_30px_80px_rgba(0,0,0,0.75)] aspect-[4/5] group">
+                  <img
+                    src={messioraOfficeImg}
+                    alt="Messiora Solutions Office"
+                    className="w-full h-full object-cover object-center contrast-[1.03] group-hover:scale-[1.03] transition-transform duration-700 ease-out"
+                  />
+
+                  {/* Subtle Edge Vignette */}
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0a0a0b]/80 via-transparent to-black/10" />
+                </div>
+              </div>
+            </FadeIn>
+
+            {/* Right: Who We Are Story */}
+            <FadeIn delay={0.1} className="lg:col-span-6">
+              <span className="text-[11px] font-bold uppercase tracking-[0.26em] text-sky-400/90 block mb-2.5">
+                About Our Company
+              </span>
+              <h2
+                className="text-3xl sm:text-4xl font-bold tracking-tight !text-white mb-5 leading-[1.15]"
+                style={{ fontFamily: 'var(--font-display)' }}
+              >
+                We're a Trusted Technology &amp; Innovation Partner
+              </h2>
+
+              <p className="text-neutral-400 text-sm sm:text-base leading-relaxed mb-6">
+                Messiora is a cross-border technology company with roots in Sri Lanka and South Korea. We partner closely with founders and organizations worldwide, turning complex challenges into clean, dependable systems built for real-world growth.
+              </p>
+
+              <ul className="space-y-3 mb-8">
+                {[
+                  'Cross-border technology teams operating across Sri Lanka and South Korea.',
+                  'Connected delivery spanning web, mobile, automation, POS, and hardware.',
+                  'Trusted by growing businesses locally and internationally, including Australia.',
+                ].map((point, idx) => (
+                  <motion.li
+                    key={point}
+                    initial={{ opacity: 0, x: -16 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.45, delay: 0.15 + idx * 0.09, ease: [0.22, 1, 0.36, 1] }}
+                    className="flex items-start gap-3 text-sm text-neutral-300"
+                  >
+                    <FiCheckCircle className="text-sky-400 mt-0.5 flex-shrink-0" size={16} />
+                    <span>{point}</span>
+                  </motion.li>
+                ))}
+              </ul>
+
+              <div className="flex flex-wrap items-center gap-3">
+                <Link to="/contact">
+                  <motion.button
+                    whileHover={{ scale: 1.03 }}
+                    whileTap={{ scale: 0.98 }}
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white text-neutral-950 font-semibold text-xs sm:text-sm hover:bg-neutral-200 transition-colors cursor-pointer"
+                  >
+                    Start a Project <FiArrowRight />
+                  </motion.button>
+                </Link>
+                <Link
+                  to="/services"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-white/[0.15] bg-white/[0.04] text-white hover:bg-white/[0.1] hover:border-white/30 font-semibold text-xs sm:text-sm transition-colors"
                 >
-
-
-                    <p className="text-2xl text-gray-400 max-w-4xl mx-auto font-light italic">
-                        "Perfect engineering means not adding more, but removing everything unnecessary until only the best remains."
-                    </p>
-                </motion.div>
-
-                {/* Core Values */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-32">
-                    {coreValues.map((value, idx) => (
-                        <motion.div
-                            key={idx}
-                            initial={{ opacity: 0, y: 30 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ delay: idx * 0.1 }}
-                            className="bg-neutral-900/50 backdrop-blur-md p-10 rounded-3xl border border-neutral-800 hover:border-sky-500/20 transition-all text-center group"
-                        >
-                            <div className="text-sky-500 mb-8 mx-auto w-20 h-20 bg-neutral-950 rounded-2xl flex items-center justify-center shadow-inner group-hover:bg-sky-600 group-hover:text-white transition-all duration-500">
-                                {value.icon}
-                            </div>
-                            <h4 className="text-2xl font-black mb-4 text-white uppercase tracking-tighter">{value.title}</h4>
-                            <p className="text-gray-400 leading-relaxed font-light">{value.desc}</p>
-                        </motion.div>
-                    ))}
-                </div>
-
-
-
-                {/* Engineering Leadership */}
-                <div className="space-y-12">
-                    <motion.div
-                        initial={{ opacity: 0, y: 30 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        className="text-center mb-16"
-                    >
-                        <h2 className="text-sm font-bold text-sky-500 tracking-[0.2em] uppercase mb-4">Visionary Leadership</h2>
-
-                    </motion.div>
-
-                    <motion.div
-                        initial={{ opacity: 0, scale: 0.95 }}
-                        whileInView={{ opacity: 1, scale: 1 }}
-                        className="bg-neutral-900/40 backdrop-blur-3xl border border-neutral-800 p-8 md:p-16 rounded-[60px] shadow-[0_0_50px_rgba(56,189,248,0.05)] relative overflow-hidden group"
-                    >
-                        <div className="absolute top-0 right-0 w-96 h-96 bg-sky-600/10 blur-[120px] -mr-48 -mt-48 transition-all duration-700 group-hover:bg-sky-600/20"></div>
-                        <div className="absolute bottom-0 left-0 w-64 h-64 bg-blue-600/5 blur-[100px] -ml-32 -mb-32 transition-all duration-700 group-hover:bg-blue-600/10"></div>
-
-                        <div className="flex flex-col lg:flex-row items-center gap-16 relative z-10">
-                            <div className="w-full lg:w-1/3">
-                                <div className="relative">
-                                    <div className="absolute -inset-4 bg-gradient-to-tr from-sky-500 to-blue-600 rounded-[40px] opacity-20 blur-2xl group-hover:opacity-40 transition-opacity"></div>
-                                    <div className="relative aspect-[4/5] overflow-hidden rounded-[30px] border-2 border-neutral-800">
-                                        <img
-                                            src={t1}
-                                            alt="Sankalpa Lokuliyanage"
-                                            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                                        />
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div className="w-full lg:w-2/3">
-                                <h4 className="text-3xl md:text-4xl font-black text-white mb-2 tracking-tight">Sankalpa Lokuliyanage</h4>
-                                <p className="text-sky-500 font-bold tracking-[0.1em] text-sm uppercase mb-8">Founder & CEO</p>
-
-                                <div className="space-y-6">
-                                    {qualifications.map((qual, idx) => (
-                                        <motion.div
-                                            key={idx}
-                                            initial={{ opacity: 0, x: 20 }}
-                                            whileInView={{ opacity: 1, x: 0 }}
-                                            transition={{ delay: idx * 0.1 }}
-                                            className="flex items-start gap-5 p-4 rounded-2xl bg-neutral-950/50 border border-neutral-800/50 hover:border-sky-500/30 transition-all"
-                                        >
-                                            <div className="text-sky-500 mt-1 bg-neutral-900 p-2 rounded-lg">
-                                                {qual.icon}
-                                            </div>
-                                            <p className="text-gray-300 font-light leading-relaxed">{qual.text}</p>
-                                        </motion.div>
-                                    ))}
-                                </div>
-                            </div>
-                        </div>
-                    </motion.div>
-                </div>
-            </div>
+                  View Our Services
+                </Link>
+              </div>
+            </FadeIn>
+          </div>
         </div>
-    );
-};
+      </section>
 
-export default About;
+      {/* =================== BOTTOM DARK LEADERSHIP SECTION =================== */}
+      <section className="relative bg-[#07080a] text-white border-t border-white/[0.08] pt-16 pb-20 sm:pt-20 sm:pb-24 overflow-hidden">
+        {/* Subtle Ambient Glow */}
+        <div
+          className="pointer-events-none absolute top-0 right-1/4 w-[500px] h-[300px] rounded-full blur-[140px]"
+          style={{ background: 'radial-gradient(circle, rgba(56,189,248,0.05), transparent 70%)' }}
+        />
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <FadeIn className="text-left mb-10">
+            <span className="text-[11px] font-bold uppercase tracking-[0.28em] text-sky-400/90 block mb-2.5">
+              Leadership
+            </span>
+            <h2
+              className="text-3xl sm:text-4xl font-bold tracking-tight !text-white"
+              style={{ fontFamily: 'var(--font-display)' }}
+            >
+              Our Dedicated{' '}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-sky-200 to-blue-400">
+                Leadership
+              </span>
+            </h2>
+          </FadeIn>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-stretch">
+            {LEADERS.map((leader, leaderIdx) => (
+              <motion.div
+                key={leader.name}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.6, delay: leaderIdx * 0.12, ease: [0.22, 1, 0.36, 1] }}
+                className="relative rounded-3xl border border-white/[0.09] bg-gradient-to-b from-neutral-900/75 to-[#0b0c10] p-6 sm:p-8 shadow-[0_30px_80px_rgba(0,0,0,0.6)] flex flex-col justify-between overflow-hidden"
+              >
+                <div>
+                  {/* Top Profile Header: Studio Portrait + Name & Bio */}
+                  <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5">
+                    <div className="relative p-1 rounded-2xl bg-gradient-to-b from-sky-400/35 via-blue-500/15 to-white/[0.03] shadow-[0_14px_36px_rgba(0,0,0,0.5)] flex-shrink-0">
+                      <div className="w-24 h-28 sm:w-28 sm:h-32 rounded-xl overflow-hidden bg-neutral-950 flex items-center justify-center">
+                        {leader.photo ? (
+                          <img
+                            src={leader.photo}
+                            alt={`${leader.name} — ${leader.role}`}
+                            className="w-full h-full object-cover object-top contrast-[1.03] hover:scale-[1.04] transition-transform duration-700"
+                          />
+                        ) : (
+                          <FiUser className="w-9 h-9 text-neutral-600" />
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="text-center sm:text-left">
+                      <h3
+                        className="text-xl sm:text-2xl font-bold !text-white tracking-tight"
+                        style={{ fontFamily: 'var(--font-display)' }}
+                      >
+                        {leader.name}
+                      </h3>
+
+                      <div className="mt-2 flex flex-wrap justify-center sm:justify-start gap-1.5">
+                        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-sky-500/10 border border-sky-400/20 text-sky-300">
+                          {leader.role}
+                        </span>
+                        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-white/[0.04] border border-white/[0.08] text-neutral-400">
+                          {leader.location}
+                        </span>
+                      </div>
+
+                      <p className="text-neutral-400 text-xs sm:text-[13px] leading-relaxed mt-3">
+                        {leader.bio}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="h-px bg-white/[0.08] my-5" />
+
+                  {/* Stacked Qualifications or Placeholder */}
+                  {leader.qualifications.length > 0 ? (
+                    <div className="space-y-2">
+                      {leader.qualifications.map((q, idx) => {
+                        const Icon = q.icon;
+                        return (
+                          <motion.div
+                            key={q.title}
+                            initial={{ opacity: 0, x: 16 }}
+                            whileInView={{ opacity: 1, x: 0 }}
+                            viewport={{ once: true, amount: 0.15 }}
+                            transition={{ duration: 0.4, delay: 0.1 + idx * 0.07, ease: [0.22, 1, 0.36, 1] }}
+                            className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white/[0.025] border border-white/[0.08] hover:border-sky-400/30 hover:bg-white/[0.04] transition-all duration-300"
+                          >
+                            <div className="flex items-start sm:items-center gap-2.5">
+                              <div className="w-7 h-7 rounded-lg bg-sky-500/10 border border-sky-400/20 text-sky-300 flex items-center justify-center flex-shrink-0 mt-0.5 sm:mt-0">
+                                <Icon size={13} />
+                              </div>
+                              <div>
+                                <h4 className="text-xs font-semibold !text-white leading-snug">{q.title}</h4>
+                                <p className="text-[11px] text-neutral-400 leading-snug">{q.detail}</p>
+                              </div>
+                            </div>
+                            <span className="self-start sm:self-center flex-shrink-0 text-[9px] font-mono uppercase tracking-wider text-neutral-400 bg-white/[0.05] border border-white/[0.08] px-2 py-0.5 rounded-full">
+                              {q.region}
+                            </span>
+                          </motion.div>
+                        );
+                      })}
+                    </div>
+                  ) : (
+                    <div className="h-44 rounded-2xl border border-dashed border-white/[0.1] bg-white/[0.015] flex flex-col items-center justify-center text-center p-6">
+                      <span className="text-xs font-medium text-neutral-400">
+                        Credentials &amp; Experience
+                      </span>
+                      <span className="text-[11px] text-neutral-600 mt-1">
+                        Ready to add second leadership profile details
+                      </span>
+                    </div>
+                  )}
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
