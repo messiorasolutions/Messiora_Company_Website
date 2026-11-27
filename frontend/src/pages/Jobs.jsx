@@ -70,7 +70,7 @@ const Jobs = () => {
     'w-full bg-[#090a0d] border border-white/[0.09] text-white px-3.5 py-2.5 text-sm rounded-xl focus:outline-none focus:border-sky-400/70 focus:ring-1 focus:ring-sky-400/25 transition-all placeholder:text-neutral-600';
 
   return (
-    <div className="pt-24 pb-10 w-full bg-[#0a0a0b] text-white min-h-screen relative overflow-hidden">
+    <div className="pt-24 sm:pt-28 pb-14 sm:pb-16 w-full bg-[#0a0a0b] text-white min-h-screen relative overflow-hidden">
       {/* Subtle Ambient Glow */}
       <div
         className="pointer-events-none absolute top-0 left-1/4 w-[600px] h-[400px] rounded-full blur-[160px]"
@@ -116,7 +116,12 @@ const Jobs = () => {
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              <div className="space-y-1.5">
+              <motion.div
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+                className="space-y-1.5"
+              >
                 <label className="text-[11px] font-semibold text-neutral-400 uppercase tracking-[0.16em] flex items-center gap-1.5">
                   <FiBriefcase className="text-sky-300" size={12} /> Position
                 </label>
@@ -128,9 +133,14 @@ const Jobs = () => {
                   required
                   className={inputClass}
                 />
-              </div>
+              </motion.div>
 
-              <div className="space-y-1.5">
+              <motion.div
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                className="space-y-1.5"
+              >
                 <label className="text-[11px] font-semibold text-neutral-400 uppercase tracking-[0.16em] flex items-center gap-1.5">
                   <FiUser className="text-sky-300" size={12} /> Full Name
                 </label>
@@ -142,9 +152,14 @@ const Jobs = () => {
                   required
                   className={inputClass}
                 />
-              </div>
+              </motion.div>
 
-              <div className="space-y-1.5">
+              <motion.div
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: 0.26, ease: [0.22, 1, 0.36, 1] }}
+                className="space-y-1.5"
+              >
                 <label className="text-[11px] font-semibold text-neutral-400 uppercase tracking-[0.16em] flex items-center gap-1.5">
                   <FiMail className="text-sky-300" size={12} /> Email
                 </label>
@@ -156,9 +171,14 @@ const Jobs = () => {
                   required
                   className={inputClass}
                 />
-              </div>
+              </motion.div>
 
-              <div className="space-y-1.5">
+              <motion.div
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                className="space-y-1.5"
+              >
                 <label className="text-[11px] font-semibold text-neutral-400 uppercase tracking-[0.16em] flex items-center gap-1.5">
                   <FiPhone className="text-sky-300" size={12} /> Phone
                 </label>
@@ -169,14 +189,19 @@ const Jobs = () => {
                   onChange={handleChange}
                   className={inputClass}
                 />
-              </div>
+              </motion.div>
             </div>
 
-            <div className="pt-1">
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.38, ease: [0.22, 1, 0.36, 1] }}
+              className="pt-1"
+            >
               <label className="text-[11px] font-semibold text-neutral-400 uppercase tracking-[0.16em] mb-1.5 block">
                 Resume / CV (PDF, DOC)
               </label>
-              <label className="flex flex-col items-center justify-center w-full h-16 border border-dashed border-white/[0.14] rounded-2xl cursor-pointer bg-[#090a0d] hover:bg-white/[0.03] hover:border-sky-400/40 transition-all group">
+              <label className="flex flex-col items-center justify-center w-full min-h-[68px] py-3 px-4 border border-dashed border-white/[0.14] rounded-2xl cursor-pointer bg-[#090a0d] hover:bg-white/[0.03] hover:border-sky-400/40 transition-all group">
                 <div className="flex items-center gap-3 px-4">
                   {file ? (
                     <>
@@ -207,9 +232,14 @@ const Jobs = () => {
                   className="hidden"
                 />
               </label>
-            </div>
+            </motion.div>
 
-            <div className="pt-1 flex items-center justify-end">
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.44, ease: [0.22, 1, 0.36, 1] }}
+              className="pt-1 flex items-center justify-end"
+            >
               <motion.button
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
@@ -220,7 +250,7 @@ const Jobs = () => {
                 <span>{submitting ? 'Submitting...' : 'Submit Application'}</span>
                 <FiArrowRight size={15} />
               </motion.button>
-            </div>
+            </motion.div>
           </form>
         </motion.div>
       </div>

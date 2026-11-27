@@ -89,75 +89,112 @@ export default function Services() {
   const activeService = SERVICES[activeIndex];
 
   return (
-    <div className="pt-24 pb-20 w-full bg-[#0a0a0b] text-white min-h-screen relative overflow-hidden">
+    <div className="pt-24 sm:pt-28 pb-16 sm:pb-20 w-full bg-[#0a0a0b] text-white min-h-screen relative overflow-x-clip">
       {/* Subtle Ambient Glow */}
-      <div className="absolute top-0 left-0 w-[600px] h-[600px] bg-sky-500/[0.04] rounded-full blur-[180px] pointer-events-none -translate-x-1/3 -translate-y-1/4" />
+      <div className="absolute top-0 left-0 w-[340px] sm:w-[600px] h-[340px] sm:h-[600px] bg-sky-500/[0.04] rounded-full blur-[140px] sm:blur-[180px] pointer-events-none -translate-x-1/3 -translate-y-1/4" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <PageHeader
           eyebrow="What We Offer"
           title="Our"
           highlight="Services"
-          className="mb-10"
+          className="mb-8 sm:mb-10"
         />
 
-        {/* ── Clean Editorial Split View ── */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start mb-20">
+        {/* ── Clean Editorial Split View (Desktop) / Inline Accordion (Mobile & Tablet) ── */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start mb-16 sm:mb-20">
           {/* Left: Numbered Service List */}
           <div className="lg:col-span-6 border-t border-white/[0.1]">
             {SERVICES.map((svc, idx) => {
               const isActive = idx === activeIndex;
               const num = String(idx + 1).padStart(2, '0');
               return (
-                <motion.button
-                  key={svc.id}
-                  type="button"
-                  onMouseEnter={() => setActiveIndex(idx)}
-                  onClick={() => setActiveIndex(idx)}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{
-                    duration: 0.42,
-                    delay: idx * 0.06,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  className="group relative w-full text-left border-b border-white/[0.08] py-4 cursor-pointer transition-colors"
-                >
-                  {isActive && (
-                    <motion.div
-                      layoutId="servicesPageActiveBar"
-                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                      className="absolute left-0 top-0 bottom-0 w-0.5 bg-gradient-to-b from-sky-400 to-blue-500"
-                    />
-                  )}
-
-                  <div
-                    className={`flex items-baseline gap-4 transition-all duration-300 ${
-                      isActive ? 'pl-4 sm:pl-5' : 'pl-0 group-hover:pl-3'
-                    }`}
+                <div key={svc.id} className="border-b border-white/[0.08]">
+                  <motion.button
+                    type="button"
+                    onMouseEnter={() => setActiveIndex(idx)}
+                    onClick={() => setActiveIndex(idx)}
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{
+                      duration: 0.42,
+                      delay: idx * 0.06,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className="group relative w-full text-left py-4 cursor-pointer transition-colors"
                   >
-                    <span
-                      className={`text-xs font-mono font-bold tracking-widest transition-colors ${
-                        isActive ? 'text-sky-400' : 'text-neutral-600 group-hover:text-neutral-400'
+                    {isActive && (
+                      <motion.div
+                        layoutId="servicesPageActiveBar"
+                        transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                        className="absolute left-0 top-0 bottom-0 w-0.5 bg-gradient-to-b from-sky-400 to-blue-500"
+                      />
+                    )}
+
+                    <div
+                      className={`flex items-baseline gap-4 transition-all duration-300 ${
+                        isActive ? 'pl-4 sm:pl-5' : 'pl-0 group-hover:pl-3'
                       }`}
                     >
-                      {num}
-                    </span>
-                    <span
-                      className={`text-sm sm:text-[15px] font-semibold tracking-tight transition-colors ${
-                        isActive ? 'text-white' : 'text-neutral-400 group-hover:text-neutral-200'
-                      }`}
-                    >
-                      {svc.title}
-                    </span>
-                  </div>
-                </motion.button>
+                      <span
+                        className={`text-xs font-mono font-bold tracking-widest transition-colors ${
+                          isActive ? 'text-sky-400' : 'text-neutral-600 group-hover:text-neutral-400'
+                        }`}
+                      >
+                        {num}
+                      </span>
+                      <span
+                        className={`text-sm sm:text-[15px] font-semibold tracking-tight transition-colors ${
+                          isActive ? 'text-white' : 'text-neutral-400 group-hover:text-neutral-200'
+                        }`}
+                      >
+                        {svc.title}
+                      </span>
+                    </div>
+                  </motion.button>
+
+                  {/* Mobile & Tablet Inline Details */}
+                  <AnimatePresence initial={false}>
+                    {isActive && (
+                      <motion.div
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: 'auto' }}
+                        exit={{ opacity: 0, height: 0 }}
+                        transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                        className="lg:hidden overflow-hidden"
+                      >
+                        <div className="pl-4 sm:pl-5 pb-5 pt-1">
+                          <p className="text-neutral-400 text-xs sm:text-sm leading-relaxed mb-4">
+                            {svc.short}
+                          </p>
+                          <ul className="border-t border-white/[0.08] mb-4">
+                            {svc.features.map((feat) => (
+                              <li
+                                key={feat}
+                                className="border-b border-white/[0.06] py-2.5 text-xs sm:text-sm text-neutral-300"
+                              >
+                                {feat}
+                              </li>
+                            ))}
+                          </ul>
+                          <Link
+                            to="/contact"
+                            className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-white hover:text-sky-300 border-b border-white/25 hover:border-sky-300/60 pb-1 transition-colors group"
+                          >
+                            <span>Start a Project</span>
+                            <FiArrowRight className="group-hover:translate-x-1 transition-transform" size={13} />
+                          </Link>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
               );
             })}
           </div>
 
-          {/* Right: Clean Minimal Editorial Detail (No Heavy Box) */}
-          <div className="lg:col-span-6 lg:sticky lg:top-28 lg:pl-10 lg:border-l lg:border-white/[0.08]">
+          {/* Right: Clean Minimal Editorial Detail (Desktop lg+) */}
+          <div className="hidden lg:block lg:col-span-6 lg:sticky lg:top-28 lg:pl-10 lg:border-l lg:border-white/[0.08]">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeService.id}

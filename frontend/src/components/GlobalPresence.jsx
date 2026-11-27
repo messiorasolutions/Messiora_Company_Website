@@ -77,7 +77,13 @@ export default function GlobalPresence() {
         </motion.div>
 
         {/* Interactive World Map + Floating Card (No Box — smooth shaded fade into background) */}
-        <div className="relative w-full -mt-4 sm:-mt-14 lg:-mt-24">
+        <motion.div
+          initial={{ opacity: 0, y: 24, scale: 0.98 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="relative w-full -mt-4 sm:-mt-14 lg:-mt-24"
+        >
           <div className="relative w-full">
             {/* Map Image (Monochrome silver-gray mix with smooth radial/edge fade) */}
             <img
@@ -135,12 +141,16 @@ export default function GlobalPresence() {
             </svg>
 
             {/* Interactive Country Pins */}
-            {PRESENCE_COUNTRIES.map((country) => {
+            {PRESENCE_COUNTRIES.map((country, idx) => {
               const isSelected = country.id === activeId;
               return (
-                <button
+                <motion.button
                   key={country.id}
                   type="button"
+                  initial={{ scale: 0, opacity: 0 }}
+                  whileInView={{ scale: 1, opacity: 1 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.45, delay: 0.25 + idx * 0.12, type: 'spring', stiffness: 300, damping: 20 }}
                   onClick={() => setActiveId(country.id)}
                   onMouseEnter={() => setActiveId(country.id)}
                   style={{ left: `${country.pin.x}%`, top: `${country.pin.y}%` }}
@@ -166,9 +176,9 @@ export default function GlobalPresence() {
                     />
                   </span>
 
-                  {/* Country Label Pill */}
+                  {/* Country Label Pill (hidden on very small phones to prevent overlap; shown on sm+) */}
                   <span
-                    className={`absolute left-1/2 -translate-x-1/2 top-6 whitespace-nowrap px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold border shadow-md transition-all duration-300 ${
+                    className={`hidden sm:inline-block absolute left-1/2 -translate-x-1/2 top-6 whitespace-nowrap px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold border shadow-md transition-all duration-300 ${
                       isSelected
                         ? 'bg-white text-neutral-950 border-white'
                         : 'bg-neutral-950/90 text-neutral-200 border-white/25 group-hover:bg-white group-hover:text-neutral-950'
@@ -176,7 +186,7 @@ export default function GlobalPresence() {
                   >
                     {country.name}
                   </span>
-                </button>
+                </motion.button>
               );
             })}
 
@@ -216,8 +226,28 @@ export default function GlobalPresence() {
             </div>
           </div>
 
-          {/* Mobile / Tablet Card (below map so map stays unobstructed on smaller screens) */}
-          <div className="mt-4 lg:hidden">
+          {/* Mobile / Tablet Country Selector + Card (below map so map stays unobstructed on smaller screens) */}
+          <div className="mt-5 lg:hidden max-w-lg mx-auto">
+            <div className="flex flex-wrap items-center justify-center gap-2 mb-4">
+              {PRESENCE_COUNTRIES.map((country) => {
+                const isSelected = country.id === activeId;
+                return (
+                  <button
+                    key={country.id}
+                    type="button"
+                    onClick={() => setActiveId(country.id)}
+                    className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer ${
+                      isSelected
+                        ? 'bg-white text-neutral-950 border-white shadow-md'
+                        : 'bg-white/[0.04] text-neutral-300 border-white/[0.12] hover:border-white/30'
+                    }`}
+                  >
+                    {country.name}
+                  </button>
+                );
+              })}
+            </div>
+
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeCountry.id}
@@ -227,26 +257,26 @@ export default function GlobalPresence() {
                 transition={{ duration: 0.25 }}
                 className="bg-white rounded-2xl border border-neutral-200 shadow-lg overflow-hidden"
               >
-                <div className="h-36 w-full overflow-hidden border-b border-neutral-200 bg-neutral-100 relative">
+                <div className="h-36 sm:h-44 w-full overflow-hidden border-b border-neutral-200 bg-neutral-100 relative">
                   <img
                     src={activeCountry.flag}
                     alt={`${activeCountry.name} flag`}
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <div className="p-5">
+                <div className="p-5 sm:p-6">
                   <h3 className="text-lg font-bold !text-neutral-900 mb-0.5">{activeCountry.name}</h3>
                   <p className="text-xs font-semibold text-neutral-500 mb-3">
                     {activeCountry.role}
                   </p>
-                  <p className="text-xs text-neutral-600 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
                     {activeCountry.description}
                   </p>
                 </div>
               </motion.div>
             </AnimatePresence>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

@@ -164,7 +164,7 @@ export default function HomeServicesList() {
   const activeService = SERVICES_LIST[activeIdx];
 
   return (
-    <section className="py-16 sm:py-20 relative">
+    <section className="py-12 sm:py-16 lg:py-20 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Editorial Split: Left Header + List (No Boxes) | Right Floating Globe Visual */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
@@ -248,7 +248,7 @@ export default function HomeServicesList() {
             transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-5 flex items-center justify-center"
           >
-            <div className="relative h-72 sm:h-96 w-full rounded-3xl flex items-center justify-center overflow-hidden">
+            <div className="relative h-60 sm:h-80 lg:h-96 w-full rounded-3xl flex items-center justify-center overflow-hidden">
               <video
                 src={mainVideo}
                 autoPlay

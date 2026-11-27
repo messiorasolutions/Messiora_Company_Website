@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { FiMail, FiPhone, FiMapPin, FiLinkedin, FiGithub, FiFacebook, FiInstagram } from 'react-icons/fi';
 import { FaTiktok } from 'react-icons/fa';
 import messioraLogo from '../assets/MESSIORA.png';
@@ -14,7 +15,7 @@ const SOCIAL_LINKS = [
 
 const Footer = () => {
   return (
-    <footer className="relative bg-[#07080a] border-t border-white/[0.08] pt-16 pb-10 overflow-hidden">
+    <footer className="relative bg-[#07080a] border-t border-white/[0.08] pt-12 sm:pt-16 pb-8 sm:pb-10 overflow-hidden">
       {/* Subtle Top Gradient Accent Line */}
       <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-2/3 max-w-2xl h-px bg-gradient-to-r from-transparent via-sky-400/45 to-transparent" />
       <div
@@ -23,9 +24,24 @@ const Footer = () => {
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-12">
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.1 }}
+          variants={{
+            hidden: {},
+            visible: { transition: { staggerChildren: 0.08 } },
+          }}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-12"
+        >
           {/* Brand & Socials */}
-          <div className="lg:col-span-3 space-y-5">
+          <motion.div
+            variants={{
+              hidden: { opacity: 0, y: 18 },
+              visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } },
+            }}
+            className="lg:col-span-3 space-y-5"
+          >
             <Link to="/" className="inline-block group">
               <img
                 src={messioraLogo}
@@ -55,10 +71,16 @@ const Footer = () => {
                 );
               })}
             </div>
-          </div>
+          </motion.div>
 
           {/* Services */}
-          <div className="lg:col-span-3">
+          <motion.div
+            variants={{
+              hidden: { opacity: 0, y: 18 },
+              visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } },
+            }}
+            className="lg:col-span-3"
+          >
             <h4 className="text-[11px] font-bold uppercase tracking-[0.24em] text-sky-400/90 mb-4">
               Services
             </h4>
@@ -71,10 +93,16 @@ const Footer = () => {
               <li><Link to="/services" className="hover:text-white transition-colors">Hardware &amp; Technology</Link></li>
               <li><Link to="/services" className="hover:text-white transition-colors">Digital Transformation &amp; IT</Link></li>
             </ul>
-          </div>
+          </motion.div>
 
           {/* Company */}
-          <div className="lg:col-span-2">
+          <motion.div
+            variants={{
+              hidden: { opacity: 0, y: 18 },
+              visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } },
+            }}
+            className="lg:col-span-2"
+          >
             <h4 className="text-[11px] font-bold uppercase tracking-[0.24em] text-sky-400/90 mb-4">
               Company
             </h4>
@@ -84,10 +112,16 @@ const Footer = () => {
               <li><Link to="/jobs" className="hover:text-white transition-colors">Careers</Link></li>
               <li><Link to="/contact" className="hover:text-white transition-colors">Contact</Link></li>
             </ul>
-          </div>
+          </motion.div>
 
           {/* Connect */}
-          <div className="lg:col-span-4">
+          <motion.div
+            variants={{
+              hidden: { opacity: 0, y: 18 },
+              visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } },
+            }}
+            className="lg:col-span-4"
+          >
             <h4 className="text-[11px] font-bold uppercase tracking-[0.24em] text-sky-400/90 mb-4">
               Connect
             </h4>
@@ -132,11 +166,11 @@ const Footer = () => {
                 </a>
               </li>
             </ul>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
 
         {/* Bottom Legal Bar */}
-        <div className="border-t border-white/[0.07] pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-neutral-500">
+        <div className="border-t border-white/[0.07] pt-6 flex flex-col sm:flex-row justify-between items-center text-center sm:text-left gap-4 text-xs text-neutral-500">
           <p>&copy; {new Date().getFullYear()} MESSIORA GLOBAL. All rights reserved.</p>
           <div className="flex items-center gap-6">
             <Link to="/privacy-policy" className="hover:text-white transition-colors">

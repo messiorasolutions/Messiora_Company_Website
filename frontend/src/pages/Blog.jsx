@@ -64,9 +64,9 @@ const Blog = () => {
                             key={post._id}
                             variants={fadeInUp}
                             whileHover={{ y: -5 }}
-                            className="bg-neutral-900 border border-neutral-800 p-8 rounded-2xl shadow-lg flex flex-col h-full hover:border-white/30 transition-all duration-300 group"
+                            className="bg-neutral-900 border border-neutral-800 p-6 sm:p-8 rounded-2xl shadow-lg flex flex-col h-full hover:border-white/30 transition-all duration-300 group"
                         >
-                            <div className="flex justify-between items-center border-b border-neutral-800 pb-5 mb-5">
+                            <div className="flex flex-wrap justify-between items-center gap-2 border-b border-neutral-800 pb-4 sm:pb-5 mb-4 sm:mb-5">
                                 <span className="px-4 py-1.5 bg-white/10 text-white text-xs font-bold tracking-wider uppercase rounded-full border border-white/20">
                                     {post.category}
                                 </span>

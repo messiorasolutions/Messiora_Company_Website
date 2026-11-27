@@ -225,6 +225,24 @@ export default function WebShowcase() {
               </div>
             </div>
           </div>
+
+          {/* Quick Dot / Step Navigation for Touch & Desktop */}
+          <div className="flex items-center justify-center gap-2 mt-5 sm:mt-6">
+            {WEB_EXPERIENCES.map((site, idx) => {
+              const isActive = idx === activeIndex;
+              return (
+                <button
+                  key={site.id}
+                  type="button"
+                  onClick={() => setActiveIndex(idx)}
+                  aria-label={`View ${site.title}`}
+                  className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                    isActive ? 'w-7 bg-white' : 'w-2 bg-white/25 hover:bg-white/50'
+                  }`}
+                />
+              );
+            })}
+          </div>
         </motion.div>
       </div>
     </section>

@@ -296,9 +296,9 @@ const Portfolio = () => {
           description="Showcasing the digital products we've engineered for clients worldwide."
           className="mb-14"
         >
-          {/* Sleek Single-Row Segmented Filter Bar + Right-Side Sub-Filter */}
+          {/* Responsive Segmented Filter Bar (2-col grid on mobile, 3-col on tablet, single-row on desktop) + Right-Side Sub-Filter */}
           <div className="flex flex-wrap lg:flex-nowrap items-center justify-between gap-3 mt-8">
-            <div className="inline-flex flex-nowrap items-center gap-1 p-1.5 max-w-full overflow-x-auto rounded-2xl bg-neutral-900/90 border border-white/[0.08] backdrop-blur-md shadow-[0_8px_30px_rgba(0,0,0,0.4)]">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:inline-flex lg:flex-nowrap items-center gap-1.5 lg:gap-1 p-1.5 w-full lg:w-auto rounded-2xl bg-neutral-900/90 border border-white/[0.08] backdrop-blur-md shadow-[0_8px_30px_rgba(0,0,0,0.4)]">
               {categories.map((cat) => {
                 const isActive = filter === cat.value;
                 const count = cat.value === 'All'
@@ -312,8 +312,10 @@ const Portfolio = () => {
                       setFilter(cat.value);
                       setSubFilter('All');
                     }}
-                    className={`relative px-3 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors duration-300 cursor-pointer flex items-center gap-1.5 flex-shrink-0 ${
-                      isActive ? 'text-neutral-950' : 'text-neutral-400 hover:text-white'
+                    className={`relative w-full lg:w-auto px-3 py-2.5 lg:py-2 rounded-xl text-[11px] sm:text-xs font-semibold whitespace-nowrap transition-colors duration-300 cursor-pointer flex items-center justify-between lg:justify-center gap-1.5 flex-shrink-0 ${
+                      isActive
+                        ? 'text-neutral-950'
+                        : 'text-neutral-400 hover:text-white bg-white/[0.03] lg:bg-transparent'
                     }`}
                   >
                     {isActive && (
@@ -391,16 +393,16 @@ const Portfolio = () => {
         {/* Grid */}
         <div
           key={`${filter}-${subFilter}`}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"
         >
           {filteredProjects.map((project, index) => (
             <motion.div
               key={project._id}
-              initial={{ opacity: 0, y: 22 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, y: 24, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{
-                duration: 0.42,
-                delay: index * 0.075,
+                duration: 0.45,
+                delay: index * 0.055,
                 ease: [0.22, 1, 0.36, 1],
               }}
               onHoverStart={() => setHoveredId(project._id)}

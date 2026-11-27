@@ -75,7 +75,7 @@ export default function About() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
             {/* Left: Single Architectural Editorial Visual */}
-            <FadeIn className="lg:col-span-6">
+            <FadeIn className="lg:col-span-6 px-3 sm:px-0">
               <div className="relative max-w-md mx-auto">
                 {/* Offset Asymmetric Wireframe Frame */}
                 <div className="pointer-events-none absolute inset-0 translate-x-4 translate-y-4 rounded-tl-[84px] rounded-br-[84px] rounded-tr-2xl rounded-bl-2xl border border-sky-400/20 bg-sky-500/[0.02]" />

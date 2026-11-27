@@ -44,7 +44,7 @@ const Contact = () => {
     } text-white px-3.5 py-2.5 text-sm rounded-xl focus:outline-none transition-all duration-300 placeholder:text-neutral-600`;
 
   return (
-    <div className="pt-24 pb-10 w-full bg-[#0a0a0b] text-white min-h-screen relative overflow-hidden">
+    <div className="pt-24 sm:pt-28 pb-14 sm:pb-16 w-full bg-[#0a0a0b] text-white min-h-screen relative overflow-hidden">
       {/* BG effects */}
       <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_20%_25%,rgba(56,189,248,0.06),transparent_50%)] pointer-events-none" />
       <div className="absolute top-0 right-0 w-full h-full bg-[radial-gradient(circle_at_80%_75%,rgba(59,130,246,0.05),transparent_50%)] pointer-events-none" />
@@ -189,7 +189,12 @@ const Contact = () => {
             </AnimatePresence>
 
             <form onSubmit={handleSubmit} className="space-y-3.5">
-              <div className="space-y-1">
+              <motion.div
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                className="space-y-1"
+              >
                 <label className="text-[11px] font-semibold text-neutral-400 uppercase tracking-[0.16em]">
                   Name
                 </label>
@@ -203,9 +208,14 @@ const Contact = () => {
                   required
                   className={inputClass('name')}
                 />
-              </div>
+              </motion.div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <motion.div
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                className="grid grid-cols-1 sm:grid-cols-2 gap-3.5"
+              >
                 <div className="space-y-1">
                   <label className="text-[11px] font-semibold text-neutral-400 uppercase tracking-[0.16em]">
                     Email
@@ -235,9 +245,14 @@ const Contact = () => {
                     className={inputClass('phone')}
                   />
                 </div>
-              </div>
+              </motion.div>
 
-              <div className="space-y-1">
+              <motion.div
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: 0.36, ease: [0.22, 1, 0.36, 1] }}
+                className="space-y-1"
+              >
                 <label className="text-[11px] font-semibold text-neutral-400 uppercase tracking-[0.16em]">
                   Message
                 </label>
@@ -251,9 +266,14 @@ const Contact = () => {
                   rows="3"
                   className={`${inputClass('message')} resize-none`}
                 />
-              </div>
+              </motion.div>
 
-              <div className="pt-1 flex items-center justify-end">
+              <motion.div
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: 0.44, ease: [0.22, 1, 0.36, 1] }}
+                className="pt-1 flex items-center justify-end"
+              >
                 <motion.button
                   whileHover={{ scale: 1.02, y: -1, boxShadow: '0 14px 36px rgba(255,255,255,0.16)' }}
                   whileTap={{ scale: 0.98 }}
@@ -263,7 +283,7 @@ const Contact = () => {
                 >
                   <span>{submitting ? 'Sending...' : 'Send Message'}</span>
                 </motion.button>
-              </div>
+              </motion.div>
             </form>
           </motion.div>
         </div>

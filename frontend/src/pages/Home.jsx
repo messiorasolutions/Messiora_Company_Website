@@ -131,25 +131,25 @@ export default function Home() {
   ];
 
   return (
-    <div className="w-full bg-transparent text-white min-h-screen overflow-x-hidden relative z-10">
+    <div className="w-full bg-transparent text-white min-h-screen overflow-x-clip relative z-10">
       {/* =================== HERO SECTION =================== */}
       <motion.section
         ref={heroRef}
         style={{ opacity: heroOpacity, scale: heroScale }}
-        className="relative min-h-screen flex flex-col justify-center pt-20 pb-16 overflow-hidden"
+        className="relative min-h-[100svh] flex flex-col justify-center pt-24 pb-16 sm:pt-28 sm:pb-20 overflow-hidden"
       >
         {/* Subtle Ambient Lighting Effect Behind Left Sphere */}
         <div
-          className="pointer-events-none absolute top-1/2 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[560px] rounded-full blur-[160px]"
+          className="pointer-events-none absolute top-1/2 left-1/2 lg:left-1/4 -translate-x-1/2 -translate-y-1/2 w-[320px] sm:w-[480px] lg:w-[560px] h-[320px] sm:h-[480px] lg:h-[560px] rounded-full blur-[130px] sm:blur-[160px]"
           style={{ background: 'radial-gradient(circle, rgba(56,189,248,0.1), transparent 70%)' }}
         />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
           <div className="lg:ml-auto lg:w-[52%] text-center lg:text-left">
             <motion.h1
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+              initial={{ opacity: 0, y: 26, filter: 'blur(8px)' }}
+              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+              transition={{ duration: 0.75, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
               className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.06] text-white"
               style={{ fontFamily: 'var(--font-display)' }}
             >
@@ -160,18 +160,18 @@ export default function Home() {
             </motion.h1>
 
             <motion.p
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              initial={{ opacity: 0, y: 20, filter: 'blur(4px)' }}
+              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+              transition={{ duration: 0.75, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
               className="text-base sm:text-lg text-neutral-300 max-w-xl mx-auto lg:mx-0 mt-5 leading-relaxed"
             >
               Industrial automation, AI integration, and enterprise software crafted as one unified stack.
             </motion.p>
 
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              initial={{ opacity: 0, y: 16, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.7, delay: 0.34, ease: [0.22, 1, 0.36, 1] }}
               className="mt-8 flex justify-center lg:justify-start"
             >
               <Link to="/contact">
@@ -200,7 +200,7 @@ export default function Home() {
       {/* =================== WHY MESSIORA (MINIMAL EDITORIAL) =================== */}
       <section className="py-16 sm:py-24 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="lg:pl-72 xl:pl-80">
+          <div className="lg:pl-44 xl:pl-72">
             {/* Top Statement */}
             <FadeIn className="mb-10 sm:mb-12 max-w-2xl">
             <span className="text-xs font-semibold uppercase tracking-[0.28em] text-sky-400/90 mb-3 block">
@@ -267,9 +267,9 @@ export default function Home() {
       <GlobalPresence />
 
       {/* =================== CTA =================== */}
-      <section className="py-20 sm:py-28 relative overflow-hidden">
+      <section className="py-16 sm:py-24 lg:py-28 relative overflow-hidden">
         <div
-          className="pointer-events-none absolute inset-0 mx-auto w-[600px] h-[300px] rounded-full blur-[140px]"
+          className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] sm:w-[600px] h-[220px] sm:h-[300px] rounded-full blur-[120px] sm:blur-[140px]"
           style={{ background: 'radial-gradient(circle, rgba(255,255,255,0.06), transparent 70%)' }}
         />
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
