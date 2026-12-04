@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { FiMail, FiPhone, FiMapPin, FiLinkedin, FiGithub, FiFacebook, FiInstagram } from 'react-icons/fi';
+import { FaTiktok } from 'react-icons/fa';
 
 const Footer = () => {
     return (
@@ -26,6 +27,9 @@ const Footer = () => {
                             </a>
                             <a href="https://www.instagram.com/messiorasolutions?igsh=ZThrNTQ2Y2J4ZTB4" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-neutral-900 rounded-full flex items-center justify-center text-gray-400 hover:bg-sky-500 hover:text-white transition-all" aria-label="Instagram">
                                 <FiInstagram size={20} />
+                            </a>
+                            <a href="https://www.tiktok.com/@messiora.solution?_r=1&_t=ZS-99MftO5DpKy" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-neutral-900 rounded-full flex items-center justify-center text-gray-400 hover:bg-sky-500 hover:text-white transition-all" aria-label="TikTok">
+                                <FaTiktok size={20} />
                             </a>
                         </div>
                     </div>
@@ -53,9 +57,19 @@ const Footer = () => {
                     <div>
                         <h4 className="text-white font-bold text-lg mb-6 uppercase tracking-widest">Connect</h4>
                         <ul className="space-y-4">
-                            <li className="flex items-center gap-3 text-gray-400">
-                                <FiMapPin className="text-sky-500 flex-shrink-0" />
-                                <span>No 2, kettarama temple road, maligawaththa, Colombo 10</span>
+                            <li className="flex items-start gap-3 text-gray-400">
+                                <FiMapPin className="text-sky-500 flex-shrink-0 mt-1" />
+                                <div className="flex flex-col">
+                                    <span className="font-bold text-gray-300 text-[10px] uppercase tracking-wider mb-0.5">Sri Lanka</span>
+                                    <span>558 High Level Rd, Pannipitiya, Sri Lanka</span>
+                                </div>
+                            </li>
+                            <li className="flex items-start gap-3 text-gray-400">
+                                <FiMapPin className="text-sky-500 flex-shrink-0 mt-1" />
+                                <div className="flex flex-col">
+                                    <span className="font-bold text-gray-300 text-[10px] uppercase tracking-wider mb-0.5">South Korea</span>
+                                    <span>501, 22-8, Dongbuk-ro 53-gil, Buk-gu, Daegu</span>
+                                </div>
                             </li>
                             <li className="flex items-center gap-3 text-gray-400">
                                 <FiPhone className="text-sky-500 flex-shrink-0" />
@@ -63,7 +77,7 @@ const Footer = () => {
                             </li>
                             <li className="flex items-center gap-3 text-gray-400">
                                 <FiMail className="text-sky-500 flex-shrink-0" />
-                                <span>Hello@messiora.com</span>
+                                <span>messiorasolutions@gmail.com</span>
                             </li>
                         </ul>
                     </div>
