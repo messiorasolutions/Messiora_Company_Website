@@ -1,12 +1,18 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
-import { FiArrowRight } from 'react-icons/fi';
+import { motion } from 'framer-motion';
+import {
+  FiArrowRight,
+  FiArrowUpRight,
+  FiCheck,
+} from 'react-icons/fi';
 import PageHeader from '../components/PageHeader';
 
 const SERVICES = [
   {
     id: 1,
+    span: 'lg:col-span-6',
+    twoColFeatures: true,
     title: 'AI-Integrated Solutions & Intelligent Automation',
     short: 'Practical machine learning, computer vision, and automated workflows tailored to your daily operations.',
     features: [
@@ -18,6 +24,8 @@ const SERVICES = [
   },
   {
     id: 2,
+    span: 'lg:col-span-6',
+    twoColFeatures: true,
     title: 'Industrial Automation & Smart Control Systems',
     short: 'Reliable PLC, SCADA, and IoT sensor systems built for real-time monitoring and factory control.',
     features: [
@@ -29,6 +37,8 @@ const SERVICES = [
   },
   {
     id: 3,
+    span: 'lg:col-span-4',
+    twoColFeatures: false,
     title: 'Custom Software, Web & Mobile Development',
     short: 'Fast, maintainable web platforms, mobile apps, and POS systems built around how your business works.',
     features: [
@@ -40,6 +50,8 @@ const SERVICES = [
   },
   {
     id: 4,
+    span: 'lg:col-span-4',
+    twoColFeatures: false,
     title: 'Business Process Automation',
     short: 'Remove manual bottlenecks by connecting your CRM, reporting, and repetitive back-office tasks.',
     features: [
@@ -51,6 +63,8 @@ const SERVICES = [
   },
   {
     id: 5,
+    span: 'lg:col-span-4',
+    twoColFeatures: false,
     title: 'Enterprise Solutions & System Integration',
     short: 'Connect legacy software, cloud infrastructure, and third-party tools into one dependable system.',
     features: [
@@ -62,6 +76,8 @@ const SERVICES = [
   },
   {
     id: 6,
+    span: 'lg:col-span-6',
+    twoColFeatures: true,
     title: 'Hardware & Technology Solutions',
     short: 'Custom embedded controllers, PCB design, and retail hardware deployed alongside our software.',
     features: [
@@ -73,6 +89,8 @@ const SERVICES = [
   },
   {
     id: 7,
+    span: 'lg:col-span-6',
+    twoColFeatures: true,
     title: 'Digital Transformation & IT Consulting',
     short: 'Clear technical roadmaps, architecture reviews, and hands-on guidance for growing teams.',
     features: [
@@ -84,161 +102,130 @@ const SERVICES = [
   },
 ];
 
-export default function Services() {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const activeService = SERVICES[activeIndex];
+function SpotlightServiceCard({ service, index }) {
+  const cardRef = useRef(null);
+  const [pos, setPos] = useState({ x: 0, y: 0 });
+  const [opacity, setOpacity] = useState(0);
+
+  const num = String(index + 1).padStart(2, '0');
+
+  const handleMouseMove = (e) => {
+    if (!cardRef.current) return;
+    const rect = cardRef.current.getBoundingClientRect();
+    setPos({ x: e.clientX - rect.left, y: e.clientY - rect.top });
+  };
 
   return (
-    <div className="pt-24 sm:pt-28 pb-16 sm:pb-20 w-full bg-[#0a0a0b] text-white min-h-screen relative overflow-x-clip">
-      {/* Subtle Ambient Glow */}
-      <div className="absolute top-0 left-0 w-[340px] sm:w-[600px] h-[340px] sm:h-[600px] bg-sky-500/[0.04] rounded-full blur-[140px] sm:blur-[180px] pointer-events-none -translate-x-1/3 -translate-y-1/4" />
+    <motion.article
+      ref={cardRef}
+      onMouseMove={handleMouseMove}
+      onMouseEnter={() => setOpacity(1)}
+      onMouseLeave={() => setOpacity(0)}
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{ duration: 0.5, delay: (index % 3) * 0.08, ease: [0.22, 1, 0.36, 1] }}
+      className={`group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/[0.09] bg-gradient-to-b from-white/[0.04] to-[#0c0d11] p-6 sm:p-8 shadow-[0_24px_70px_rgba(0,0,0,0.55)] hover:border-sky-400/35 transition-colors duration-300 ${service.span}`}
+    >
+      {/* Interactive Cursor Spotlight */}
+      <div
+        className="pointer-events-none absolute -inset-px transition-opacity duration-300"
+        style={{
+          opacity,
+          background: `radial-gradient(460px circle at ${pos.x}px ${pos.y}px, rgba(56, 189, 248, 0.12), transparent 60%)`,
+        }}
+      />
+
+      {/* Subtle Top Border Shimmer */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-sky-400/35 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+
+      <div className="relative z-10">
+        {/* Card Header: Number + Action */}
+        <div className="flex items-center justify-between gap-4 mb-5">
+          <div className="flex items-center gap-3">
+            <span className="text-xs font-mono font-bold tracking-[0.22em] text-sky-400">
+              {num}
+            </span>
+            <span className="h-px w-8 bg-sky-400/35" />
+          </div>
+
+          <Link
+            to="/contact"
+            aria-label={`Start a project for ${service.title}`}
+            className="w-9 h-9 rounded-full border border-white/[0.08] bg-white/[0.02] flex items-center justify-center text-neutral-400 group-hover:text-white group-hover:border-sky-400/35 group-hover:bg-sky-500/10 transition-all"
+          >
+            <FiArrowUpRight size={16} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+          </Link>
+        </div>
+
+        {/* Title & Summary */}
+        <h2
+          className="text-xl sm:text-2xl font-bold !text-white leading-snug tracking-tight mb-3"
+          style={{ fontFamily: 'var(--font-display)' }}
+        >
+          {service.title}
+        </h2>
+        <p className="text-neutral-400 text-sm leading-relaxed mb-6">
+          {service.short}
+        </p>
+
+        {/* Hairline Divider */}
+        <div className="h-px bg-gradient-to-r from-white/[0.1] via-white/[0.05] to-transparent mb-5" />
+
+        {/* Capabilities */}
+        <ul
+          className={
+            service.twoColFeatures
+              ? 'grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5'
+              : 'space-y-2.5'
+          }
+        >
+          {service.features.map((feat) => (
+            <li key={feat} className="flex items-start gap-2.5 text-xs sm:text-[13px] text-neutral-300 leading-snug">
+              <span className="w-4 h-4 rounded-full bg-sky-500/15 border border-sky-400/25 text-sky-300 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <FiCheck size={10} />
+              </span>
+              <span>{feat}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {/* Footer Link */}
+      <div className="relative z-10 mt-7 pt-4 border-t border-white/[0.06] flex items-center justify-between">
+        <Link
+          to="/contact"
+          className="inline-flex items-center gap-2 text-xs font-semibold tracking-wide text-neutral-300 hover:text-sky-300 transition-colors group/link"
+        >
+          <span>Start a Project</span>
+          <FiArrowRight className="group-hover/link:translate-x-1 transition-transform" size={13} />
+        </Link>
+      </div>
+    </motion.article>
+  );
+}
+
+export default function Services() {
+  return (
+    <div className="pt-24 sm:pt-28 pb-16 sm:pb-24 w-full bg-[#0a0a0b] text-white min-h-screen relative overflow-x-clip">
+      {/* Subtle Ambient Glows */}
+      <div className="pointer-events-none absolute top-0 left-1/4 w-[520px] h-[520px] rounded-full bg-sky-500/[0.06] blur-[160px]" />
+      <div className="pointer-events-none absolute top-[45%] right-0 w-[440px] h-[440px] rounded-full bg-blue-600/[0.05] blur-[160px] translate-x-1/3" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <PageHeader
           eyebrow="What We Offer"
           title="Our"
           highlight="Services"
-          className="mb-8 sm:mb-10"
+          description="End-to-end software, AI, automation, and hardware engineering crafted for dependable real-world scale."
+          className="mb-10 sm:mb-14"
         />
 
-        {/* ── Clean Editorial Split View (Desktop) / Inline Accordion (Mobile & Tablet) ── */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start mb-16 sm:mb-20">
-          {/* Left: Numbered Service List */}
-          <div className="lg:col-span-6 border-t border-white/[0.1]">
-            {SERVICES.map((svc, idx) => {
-              const isActive = idx === activeIndex;
-              const num = String(idx + 1).padStart(2, '0');
-              return (
-                <div key={svc.id} className="border-b border-white/[0.08]">
-                  <motion.button
-                    type="button"
-                    onMouseEnter={() => setActiveIndex(idx)}
-                    onClick={() => setActiveIndex(idx)}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{
-                      duration: 0.42,
-                      delay: idx * 0.06,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
-                    className="group relative w-full text-left py-4 cursor-pointer transition-colors"
-                  >
-                    {isActive && (
-                      <motion.div
-                        layoutId="servicesPageActiveBar"
-                        transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                        className="absolute left-0 top-0 bottom-0 w-0.5 bg-gradient-to-b from-sky-400 to-blue-500"
-                      />
-                    )}
-
-                    <div
-                      className={`flex items-baseline gap-4 transition-all duration-300 ${
-                        isActive ? 'pl-4 sm:pl-5' : 'pl-0 group-hover:pl-3'
-                      }`}
-                    >
-                      <span
-                        className={`text-xs font-mono font-bold tracking-widest transition-colors ${
-                          isActive ? 'text-sky-400' : 'text-neutral-600 group-hover:text-neutral-400'
-                        }`}
-                      >
-                        {num}
-                      </span>
-                      <span
-                        className={`text-sm sm:text-[15px] font-semibold tracking-tight transition-colors ${
-                          isActive ? 'text-white' : 'text-neutral-400 group-hover:text-neutral-200'
-                        }`}
-                      >
-                        {svc.title}
-                      </span>
-                    </div>
-                  </motion.button>
-
-                  {/* Mobile & Tablet Inline Details */}
-                  <AnimatePresence initial={false}>
-                    {isActive && (
-                      <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: 'auto' }}
-                        exit={{ opacity: 0, height: 0 }}
-                        transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                        className="lg:hidden overflow-hidden"
-                      >
-                        <div className="pl-4 sm:pl-5 pb-5 pt-1">
-                          <p className="text-neutral-400 text-xs sm:text-sm leading-relaxed mb-4">
-                            {svc.short}
-                          </p>
-                          <ul className="border-t border-white/[0.08] mb-4">
-                            {svc.features.map((feat) => (
-                              <li
-                                key={feat}
-                                className="border-b border-white/[0.06] py-2.5 text-xs sm:text-sm text-neutral-300"
-                              >
-                                {feat}
-                              </li>
-                            ))}
-                          </ul>
-                          <Link
-                            to="/contact"
-                            className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-white hover:text-sky-300 border-b border-white/25 hover:border-sky-300/60 pb-1 transition-colors group"
-                          >
-                            <span>Start a Project</span>
-                            <FiArrowRight className="group-hover:translate-x-1 transition-transform" size={13} />
-                          </Link>
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* Right: Clean Minimal Editorial Detail (Desktop lg+) */}
-          <div className="hidden lg:block lg:col-span-6 lg:sticky lg:top-28 lg:pl-10 lg:border-l lg:border-white/[0.08]">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeService.id}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-              >
-                <h2
-                  className="text-xl sm:text-2xl font-bold !text-white leading-snug mb-3"
-                  style={{ fontFamily: 'var(--font-display)' }}
-                >
-                  {activeService.title}
-                </h2>
-                <p className="text-neutral-400 text-sm sm:text-base leading-relaxed mb-7">
-                  {activeService.short}
-                </p>
-
-                <ul className="border-t border-white/[0.08]">
-                  {activeService.features.map((feat, i) => (
-                    <motion.li
-                      key={feat}
-                      initial={{ opacity: 0, x: -8 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ duration: 0.25, delay: i * 0.04, ease: [0.22, 1, 0.36, 1] }}
-                      className="border-b border-white/[0.07] py-3 text-sm text-neutral-300"
-                    >
-                      {feat}
-                    </motion.li>
-                  ))}
-                </ul>
-
-                <div className="mt-7">
-                  <Link
-                    to="/contact"
-                    className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-white hover:text-sky-300 border-b border-white/25 hover:border-sky-300/60 pb-1 transition-colors group"
-                  >
-                    <span>Start a Project</span>
-                    <FiArrowRight className="group-hover:translate-x-1 transition-transform" size={13} />
-                  </Link>
-                </div>
-              </motion.div>
-            </AnimatePresence>
-          </div>
+        {/* ── Clean 2-3-2 Bento Grid (No Images) ── */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 mb-16 sm:mb-20">
+          {SERVICES.map((service, index) => (
+            <SpotlightServiceCard key={service.id} service={service} index={index} />
+          ))}
         </div>
 
         {/* ── CTA ── */}
@@ -247,26 +234,41 @@ export default function Services() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center relative overflow-hidden rounded-3xl border border-white/[0.08] bg-white/[0.02] p-10 sm:p-12"
+          className="relative overflow-hidden rounded-3xl border border-white/[0.09] bg-gradient-to-br from-white/[0.04] via-[#0d1017] to-[#0a0a0b] p-8 sm:p-12 text-center"
         >
-          <h3
-            className="text-2xl sm:text-3xl font-bold !text-white mb-3"
-            style={{ fontFamily: 'var(--font-display)' }}
-          >
-            Need a Custom Solution?
-          </h3>
-          <p className="text-neutral-400 text-sm sm:text-base max-w-2xl mx-auto mb-7 leading-relaxed">
-            Every business is unique. Tell us your challenge and we'll architect the perfect solution, from a simple automation to a full enterprise platform.
-          </p>
-          <Link to="/contact">
-            <motion.button
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
-              className="inline-flex items-center gap-2.5 px-8 py-3.5 bg-white hover:bg-neutral-200 text-neutral-950 font-semibold rounded-full transition-all text-sm cursor-pointer"
+          {/* Subtle Dot Grid & Ambient Glow */}
+          <div
+            className="pointer-events-none absolute inset-0 opacity-20"
+            style={{
+              backgroundImage: 'radial-gradient(rgba(255,255,255,0.25) 1px, transparent 1px)',
+              backgroundSize: '22px 22px',
+            }}
+          />
+          <div
+            className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[500px] h-[260px] rounded-full blur-[110px]"
+            style={{ background: 'radial-gradient(circle, rgba(56,189,248,0.16), transparent 70%)' }}
+          />
+
+          <div className="relative z-10 max-w-2xl mx-auto">
+            <h3
+              className="text-2xl sm:text-3xl font-bold !text-white mb-3"
+              style={{ fontFamily: 'var(--font-display)' }}
             >
-              Start a Conversation <FiArrowRight />
-            </motion.button>
-          </Link>
+              Need a Custom Solution?
+            </h3>
+            <p className="text-neutral-400 text-sm sm:text-base mb-7 leading-relaxed">
+              Every business is unique. Tell us your challenge and we'll architect the perfect solution, from a simple automation to a full enterprise platform.
+            </p>
+            <Link to="/contact">
+              <motion.button
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+                className="inline-flex items-center gap-2.5 px-8 py-3.5 bg-white hover:bg-neutral-200 text-neutral-950 font-semibold rounded-full transition-all text-sm cursor-pointer"
+              >
+                Start a Conversation <FiArrowRight />
+              </motion.button>
+            </Link>
+          </div>
         </motion.div>
       </div>
     </div>

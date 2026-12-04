@@ -30,7 +30,7 @@ export default function ClientLogos() {
         <div className="inline-flex items-center gap-3">
           <span className="w-5 h-0.5 bg-neutral-400 rounded-full" />
           <span className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.28em] text-neutral-400">
-            Trusted by Growing Brands &amp; Organizations
+            Clients &amp; Partners Who Trust Us
           </span>
         </div>
       </div>
