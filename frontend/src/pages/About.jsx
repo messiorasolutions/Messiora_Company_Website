@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { FiArrowRight, FiCheckCircle, FiUser } from 'react-icons/fi';
+import { FiArrowRight, FiUser } from 'react-icons/fi';
 import messioraOfficeImg from '../assets/messiora-office.jpg';
 import t1 from '../assets/t1.jpeg';
 
@@ -107,7 +107,7 @@ export default function About() {
                 Messiora is a cross-border technology company with roots in Sri Lanka and South Korea. We partner closely with founders and organizations worldwide, turning complex challenges into clean, dependable systems built for real-world growth.
               </p>
 
-              <ul className="space-y-3 mb-8">
+              <ul className="space-y-2.5 mb-8 border-l border-sky-400/30 pl-4">
                 {[
                   'Cross-border technology teams operating across Sri Lanka and South Korea.',
                   'Connected delivery spanning web, mobile, automation, POS, and hardware.',
@@ -119,10 +119,9 @@ export default function About() {
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true, amount: 0.2 }}
                     transition={{ duration: 0.45, delay: 0.15 + idx * 0.09, ease: [0.22, 1, 0.36, 1] }}
-                    className="flex items-start gap-3 text-sm text-neutral-300"
+                    className="text-sm text-neutral-300 leading-relaxed"
                   >
-                    <FiCheckCircle className="text-sky-400 mt-0.5 flex-shrink-0" size={16} />
-                    <span>{point}</span>
+                    {point}
                   </motion.li>
                 ))}
               </ul>

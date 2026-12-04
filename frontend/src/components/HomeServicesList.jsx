@@ -164,7 +164,7 @@ export default function HomeServicesList() {
   const activeService = SERVICES_LIST[activeIdx];
 
   return (
-    <section className="py-12 sm:py-16 lg:py-20 relative">
+    <section className="py-12 sm:py-16 lg:py-20 relative overflow-x-clip">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Editorial Split: Left Header + List (No Boxes) | Right Floating Globe Visual */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">

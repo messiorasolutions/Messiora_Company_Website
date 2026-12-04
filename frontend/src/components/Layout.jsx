@@ -10,7 +10,7 @@ const Layout = () => {
     const isHome = location.pathname === '/';
 
     return (
-        <div className="min-h-screen bg-[#0a0a0b] relative">
+        <div className="min-h-screen bg-[#0a0a0b] relative overflow-x-clip">
             {/* Full-page 3D scroll-driven particles (only on home for perf) */}
             {isHome && <ScrollParticles />}
             <Navbar />

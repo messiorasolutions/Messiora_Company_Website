@@ -4,7 +4,6 @@ import { motion } from 'framer-motion';
 import {
   FiArrowRight,
   FiArrowUpRight,
-  FiCheck,
 } from 'react-icons/fi';
 import PageHeader from '../components/PageHeader';
 
@@ -182,9 +181,7 @@ function SpotlightServiceCard({ service, index }) {
         >
           {service.features.map((feat) => (
             <li key={feat} className="flex items-start gap-2.5 text-xs sm:text-[13px] text-neutral-300 leading-snug">
-              <span className="w-4 h-4 rounded-full bg-sky-500/15 border border-sky-400/25 text-sky-300 flex items-center justify-center flex-shrink-0 mt-0.5">
-                <FiCheck size={10} />
-              </span>
+              <span className="w-1.5 h-1.5 rounded-full bg-sky-400/70 flex-shrink-0 mt-1.5" />
               <span>{feat}</span>
             </li>
           ))}

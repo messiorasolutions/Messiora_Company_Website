@@ -138,19 +138,19 @@ export default function Home() {
         style={{ opacity: heroOpacity, scale: heroScale }}
         className="relative min-h-[100svh] flex flex-col justify-center pt-24 pb-16 sm:pt-28 sm:pb-20 overflow-hidden"
       >
-        {/* Subtle Ambient Lighting Effect Behind Left Sphere */}
+        {/* Subtle Ambient Lighting Effect Behind Sphere */}
         <div
-          className="pointer-events-none absolute top-1/2 left-1/2 lg:left-1/4 -translate-x-1/2 -translate-y-1/2 w-[320px] sm:w-[480px] lg:w-[560px] h-[320px] sm:h-[480px] lg:h-[560px] rounded-full blur-[130px] sm:blur-[160px]"
+          className="pointer-events-none absolute top-1/2 left-1/2 lg:left-1/4 -translate-x-1/2 -translate-y-1/2 w-[300px] sm:w-[480px] lg:w-[560px] h-[300px] sm:h-[480px] lg:h-[560px] rounded-full blur-[120px] sm:blur-[160px]"
           style={{ background: 'radial-gradient(circle, rgba(56,189,248,0.1), transparent 70%)' }}
         />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
-          <div className="lg:ml-auto lg:w-[52%] text-center lg:text-left">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 w-full relative z-10">
+          <div className="lg:w-[50%] max-w-xl max-lg:mx-auto lg:ml-auto lg:mr-0 lg:max-w-none text-center lg:text-left rounded-3xl bg-[radial-gradient(ellipse_at_center,rgba(10,10,11,0.58)_0%,transparent_75%)] lg:bg-none py-4 lg:py-0">
             <motion.h1
               initial={{ opacity: 0, y: 26, filter: 'blur(8px)' }}
               animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
               transition={{ duration: 0.75, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-              className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.06] text-white"
+              className="text-[2rem] sm:text-5xl xl:text-6xl font-bold tracking-tight leading-[1.08] text-white"
               style={{ fontFamily: 'var(--font-display)' }}
             >
               Intelligent Systems.{' '}
@@ -163,7 +163,7 @@ export default function Home() {
               initial={{ opacity: 0, y: 20, filter: 'blur(4px)' }}
               animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
               transition={{ duration: 0.75, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              className="text-base sm:text-lg text-neutral-300 max-w-xl mx-auto lg:mx-0 mt-5 leading-relaxed"
+              className="text-sm sm:text-lg text-neutral-300 max-w-xs sm:max-w-lg lg:max-w-xl mx-auto lg:mx-0 mt-4 sm:mt-5 leading-relaxed"
             >
               Industrial automation, AI integration, and enterprise software crafted as one unified stack.
             </motion.p>
@@ -210,8 +210,8 @@ export default function Home() {
               className="text-3xl sm:text-5xl font-bold tracking-tight text-white mb-4 leading-[1.08]"
               style={{ fontFamily: 'var(--font-display)' }}
             >
-              One Partner.{' '}
-              <span className="text-neutral-400">Zero Handoffs.</span>
+              Engineered as One.{' '}
+              <span className="text-neutral-400">Built for Scale.</span>
             </h2>
             <p className="text-neutral-400 text-sm sm:text-base leading-relaxed">
               Software, automation, and hardware engineered together as one unified system.
