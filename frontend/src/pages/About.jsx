@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { FiArrowRight, FiCheckCircle, FiCode, FiShield, FiLayers, FiCpu, FiUser } from 'react-icons/fi';
+import { FiArrowRight, FiCheckCircle, FiUser } from 'react-icons/fi';
 import messioraOfficeImg from '../assets/messiora-office.jpg';
 import t1 from '../assets/t1.jpeg';
 
@@ -17,25 +17,21 @@ const LEADERS = [
         region: 'United Kingdom',
         title: 'BSc. (Hons.) Computer Science',
         detail: 'Specialized in Software Engineering · First Class',
-        icon: FiCode,
       },
       {
         region: 'Singapore',
         title: 'PGD in Cybersecurity',
         detail: 'Batch Top Graduate',
-        icon: FiShield,
       },
       {
         region: 'South Korea',
         title: 'MSc in Software',
         detail: 'Kyungpook National University (Ongoing)',
-        icon: FiLayers,
       },
       {
         region: 'South Korea',
         title: 'Software & Forest Engineering R&D',
         detail: 'Applied Systems Research & Development',
-        icon: FiCpu,
       },
     ],
   },
@@ -115,7 +111,7 @@ export default function About() {
                 {[
                   'Cross-border technology teams operating across Sri Lanka and South Korea.',
                   'Connected delivery spanning web, mobile, automation, POS, and hardware.',
-                  'Trusted by growing businesses locally and internationally, including Australia.',
+                  'Trusted by growing businesses locally and internationally.',
                 ].map((point, idx) => (
                   <motion.li
                     key={point}
@@ -242,32 +238,24 @@ export default function About() {
                           : 'space-y-2'
                       }
                     >
-                      {leader.qualifications.map((q, idx) => {
-                        const Icon = q.icon;
-                        return (
-                          <motion.div
-                            key={q.title}
-                            initial={{ opacity: 0, x: 16 }}
-                            whileInView={{ opacity: 1, x: 0 }}
-                            viewport={{ once: true, amount: 0.15 }}
-                            transition={{ duration: 0.4, delay: 0.1 + idx * 0.07, ease: [0.22, 1, 0.36, 1] }}
-                            className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white/[0.025] border border-white/[0.08] hover:border-sky-400/30 hover:bg-white/[0.04] transition-all duration-300"
-                          >
-                            <div className="flex items-start sm:items-center gap-2.5">
-                              <div className="w-7 h-7 rounded-lg bg-sky-500/10 border border-sky-400/20 text-sky-300 flex items-center justify-center flex-shrink-0 mt-0.5 sm:mt-0">
-                                <Icon size={13} />
-                              </div>
-                              <div>
-                                <h4 className="text-xs font-semibold !text-white leading-snug">{q.title}</h4>
-                                <p className="text-[11px] text-neutral-400 leading-snug">{q.detail}</p>
-                              </div>
-                            </div>
-                            <span className="self-start sm:self-center flex-shrink-0 text-[9px] font-mono uppercase tracking-wider text-neutral-400 bg-white/[0.05] border border-white/[0.08] px-2 py-0.5 rounded-full">
-                              {q.region}
-                            </span>
-                          </motion.div>
-                        );
-                      })}
+                      {leader.qualifications.map((q, idx) => (
+                        <motion.div
+                          key={q.title}
+                          initial={{ opacity: 0, x: 16 }}
+                          whileInView={{ opacity: 1, x: 0 }}
+                          viewport={{ once: true, amount: 0.15 }}
+                          transition={{ duration: 0.4, delay: 0.1 + idx * 0.07, ease: [0.22, 1, 0.36, 1] }}
+                          className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-white/[0.025] border border-white/[0.08] hover:border-sky-400/30 hover:bg-white/[0.04] transition-all duration-300"
+                        >
+                          <div>
+                            <h4 className="text-xs font-semibold !text-white leading-snug">{q.title}</h4>
+                            <p className="text-[11px] text-neutral-400 leading-snug">{q.detail}</p>
+                          </div>
+                          <span className="self-start sm:self-center flex-shrink-0 text-[9px] font-mono uppercase tracking-wider text-neutral-400 bg-white/[0.05] border border-white/[0.08] px-2 py-0.5 rounded-full">
+                            {q.region}
+                          </span>
+                        </motion.div>
+                      ))}
                     </div>
                   ) : (
                     <div className="h-44 rounded-2xl border border-dashed border-white/[0.1] bg-white/[0.015] flex flex-col items-center justify-center text-center p-6">
