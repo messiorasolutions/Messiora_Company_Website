@@ -261,7 +261,7 @@ function ParticleField() {
     const offsetA = stageOffsets[shapeIndex];
     const offsetB = stageOffsets[Math.min(shapeIndex + 1, totalShapes - 1)];
 
-    // Push further to the sides on desktop while keeping mobile centered-safe & scaled
+    // Push further to the sides on desktop while keeping mobile hero centered & cleanly scaled
     const isMobile = viewport.width < 9;
     const isTablet = viewport.width >= 9 && viewport.width < 14;
     const edgeSpread = isMobile
@@ -270,7 +270,10 @@ function ParticleField() {
       ? viewport.width * 0.24
       : viewport.width * 0.31;
 
-    const targetDir = offsetA.dir + (offsetB.dir - offsetA.dir) * easedLerp;
+    const nextIndex = Math.min(shapeIndex + 1, totalShapes - 1);
+    const dirA = isMobile && shapeIndex === 0 ? 0 : offsetA.dir;
+    const dirB = isMobile && nextIndex === 0 ? 0 : offsetB.dir;
+    const targetDir = dirA + (dirB - dirA) * easedLerp;
     const targetPosX = targetDir * edgeSpread;
     const targetPosY = offsetA.y + (offsetB.y - offsetA.y) * easedLerp;
     const targetPosZ = offsetA.z + (offsetB.z - offsetA.z) * easedLerp;
@@ -279,7 +282,8 @@ function ParticleField() {
     pointsRef.current.position.y += (targetPosY - pointsRef.current.position.y) * 0.045;
     pointsRef.current.position.z += (targetPosZ - pointsRef.current.position.z) * 0.045;
 
-    const targetScale = isMobile ? 0.72 : isTablet ? 0.88 : 1;
+    const mobileScale = Math.min(0.68, Math.max(0.46, (viewport.width * 0.76) / 7));
+    const targetScale = isMobile ? mobileScale : isTablet ? 0.88 : 1;
     pointsRef.current.scale.x += (targetScale - pointsRef.current.scale.x) * 0.05;
     pointsRef.current.scale.y += (targetScale - pointsRef.current.scale.y) * 0.05;
     pointsRef.current.scale.z += (targetScale - pointsRef.current.scale.z) * 0.05;

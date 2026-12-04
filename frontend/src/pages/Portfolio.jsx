@@ -62,7 +62,7 @@ const Portfolio = () => {
               _id: `${item._id}-hardware`,
               title: 'Coupang-KMART Hardware',
               category: 'Hardware & Technology Solutions',
-              description: 'Custom POS terminals, barcode scanners, receipt printers, and retail hardware infrastructure for Coupang Lanka Korean Mart.',
+              description: 'Retail display monitor hardware integration for seamless checkout and store operations at Coupang Lanka Korean Mart.',
               projectUrl: '#',
               year: '2025',
             });
@@ -138,7 +138,7 @@ const Portfolio = () => {
         { _id: 2, title: 'Hub & Spoke Cafe', category: 'Custom Software, Web & Mobile Development', description: 'Website for Hub & Spoke Cafe provides menu showcase, online reservations.', imageUrl: hubnspokeImg, projectUrl: 'https://hubnspokecafe.com', year: '2024' },
         { _id: 3, title: 'Coupang-KMART POS', category: 'Enterprise Solutions & System Integration', description: 'Point of Sales (POS) & inventory management system for Coupang Lanka Korean Mart.', imageUrl: kmartImg, projectUrl: '#', year: '2025' },
         { _id: 8, title: 'Coupang Lanka Web', category: 'Custom Software, Web & Mobile Development', description: 'Official e-commerce website for Coupang Lanka Korean Mart.', imageUrl: kmartImg, projectUrl: 'https://coupanglanka.com/', year: '2025' },
-        { _id: 10, title: 'Coupang-KMART Hardware', category: 'Hardware & Technology Solutions', description: 'Custom POS terminals, barcode scanners, receipt printers, and retail hardware infrastructure for Coupang Lanka Korean Mart.', imageUrl: kmartImg, projectUrl: '#', year: '2025' },
+        { _id: 10, title: 'Coupang-KMART Hardware', category: 'Hardware & Technology Solutions', description: 'Retail display monitor hardware integration for seamless checkout and store operations at Coupang Lanka Korean Mart.', imageUrl: kmartImg, projectUrl: '#', year: '2025' },
         { _id: 4, title: 'EASY AUTO Application', category: 'Custom Software, Web & Mobile Development', description: 'Vehicle buy and sell mobile application for Easy Auto.', imageUrl: easyautoImg, projectUrl: '#', year: '2025' },
         { _id: 5, title: 'Mahaviharaya Website', category: 'Custom Software, Web & Mobile Development', description: 'Official website for Sri Lanka Mahaviharaya in South Korea.', imageUrl: mahaviharayaImg, projectUrl: 'https://mahaviharayakr.com/', year: '2024' },
         { _id: 6, title: 'Sangha Conference 2027', category: 'Custom Software, Web & Mobile Development', description: 'Official website for International Sangha Conference 2027.', imageUrl: sanghaconferenceImg, projectUrl: 'https://sanghaconference2027.com/', year: '2025', status: 'completed' },
