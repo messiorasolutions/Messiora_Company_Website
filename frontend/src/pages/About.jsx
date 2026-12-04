@@ -7,14 +7,6 @@ import t1 from '../assets/t1.jpeg';
 
 const LEADERS = [
   {
-    name: 'Leadership Member',
-    role: 'Co-Founder & Director',
-    location: 'Sri Lanka',
-    photo: null,
-    bio: 'Profile, experience, and academic credentials will be updated shortly.',
-    qualifications: [],
-  },
-  {
     name: 'Sankalpa Lokuliyanage',
     role: 'Founder & CEO',
     location: 'SL · South Korea',
@@ -185,7 +177,11 @@ export default function About() {
             </h2>
           </FadeIn>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-stretch">
+          <div
+            className={`grid grid-cols-1 gap-6 lg:gap-8 items-stretch ${
+              LEADERS.length > 1 ? 'lg:grid-cols-2' : ''
+            }`}
+          >
             {LEADERS.map((leader, leaderIdx) => (
               <motion.div
                 key={leader.name}
@@ -229,7 +225,7 @@ export default function About() {
                         </span>
                       </div>
 
-                      <p className="text-neutral-400 text-xs sm:text-[13px] leading-relaxed mt-3">
+                      <p className="text-neutral-400 text-xs sm:text-[13px] leading-relaxed mt-3 max-w-2xl">
                         {leader.bio}
                       </p>
                     </div>
@@ -239,7 +235,13 @@ export default function About() {
 
                   {/* Stacked Qualifications or Placeholder */}
                   {leader.qualifications.length > 0 ? (
-                    <div className="space-y-2">
+                    <div
+                      className={
+                        LEADERS.length === 1
+                          ? 'grid grid-cols-1 md:grid-cols-2 gap-3'
+                          : 'space-y-2'
+                      }
+                    >
                       {leader.qualifications.map((q, idx) => {
                         const Icon = q.icon;
                         return (
