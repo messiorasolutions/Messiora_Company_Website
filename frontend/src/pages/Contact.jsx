@@ -1,217 +1,295 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { FiMail, FiPhone, FiMapPin, FiSend, FiCheckCircle } from 'react-icons/fi';
-import PhoneInput from 'react-phone-input-2';
-import 'react-phone-input-2/lib/style.css';
+import { motion, AnimatePresence } from 'framer-motion';
+import { FiMail, FiPhone, FiMapPin, FiCheckCircle } from 'react-icons/fi';
+import PageHeader from '../components/PageHeader';
 
 const Contact = () => {
-    const [formData, setFormData] = useState({ name: '', email: '', phone: '', message: '' });
-    const [status, setStatus] = useState('');
+  const [formData, setFormData] = useState({ name: '', email: '', phone: '', message: '' });
+  const [status, setStatus] = useState('');
+  const [focused, setFocused] = useState('');
+  const [submitting, setSubmitting] = useState(false);
 
-    const handleChange = (e) => {
-        setFormData({ ...formData, [e.target.name]: e.target.value });
-    };
+  const handleChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value });
 
-    const API = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+  const API = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 
-    const handleSubmit = async (e) => {
-        e.preventDefault();
-        try {
-            const res = await fetch(`${API}/api/contact`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(formData)
-            });
-            if (res.ok) {
-                setStatus('Success! Your message has been sent to our team.');
-                setFormData({ name: '', email: '', phone: '', message: '' });
-            } else {
-                setStatus('Error sending message. Please try again or email us directly.');
-            }
-        } catch (err) {
-            setStatus('Network error. Failed to reach server. Please check your connection.');
-        }
-    };
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setSubmitting(true);
+    setStatus('');
+    try {
+      const res = await fetch(`${API}/api/contact`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
+      if (res.ok) {
+        setStatus('Success! Your message has been sent to our team.');
+        setFormData({ name: '', email: '', phone: '', message: '' });
+      } else {
+        setStatus('Error sending message. Please try again or email us directly.');
+      }
+    } catch {
+      setStatus('Network error. Failed to reach server. Please check your connection.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
-    const fadeInUp = {
-        hidden: { opacity: 0, y: 30 },
-        visible: { opacity: 1, y: 0, transition: { duration: 0.6 } }
-    };
+  const inputClass = (name) =>
+    `w-full bg-[#090a0d] border ${
+      focused === name
+        ? 'border-sky-400/70 shadow-[0_0_16px_rgba(56,189,248,0.14)]'
+        : 'border-white/[0.09]'
+    } text-white px-3.5 py-2.5 text-sm rounded-xl focus:outline-none transition-all duration-300 placeholder:text-neutral-600`;
 
-    const PhoneInputComponent = PhoneInput.default || PhoneInput;
+  return (
+    <div className="pt-24 sm:pt-28 pb-14 sm:pb-16 w-full bg-[#0a0a0b] text-white min-h-screen relative overflow-hidden">
+      {/* BG effects */}
+      <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_20%_25%,rgba(56,189,248,0.06),transparent_50%)] pointer-events-none" />
+      <div className="absolute top-0 right-0 w-full h-full bg-[radial-gradient(circle_at_80%_75%,rgba(59,130,246,0.05),transparent_50%)] pointer-events-none" />
 
-    return (
-        <div className="pt-32 pb-24 w-full bg-neutral-950 text-white min-h-screen relative overflow-hidden">
-            <style>
-                {`
-                    .react-tel-input .country-list {
-                        background-color: #0a0a0a !important;
-                        color: white !important;
-                        border: 1px solid #262626 !important;
-                    }
-                    .react-tel-input .country-list .country:hover {
-                        background-color: #171717 !important;
-                    }
-                    .react-tel-input .country-list .country.highlight {
-                        background-color: #1a1a1a !important;
-                    }
-                    .react-tel-input .country-list .country-name {
-                        color: #d4d4d4 !important;
-                    }
-                    .react-tel-input .country-list .dial-code {
-                        color: #737373 !important;
-                    }
-                `}
-            </style>
-            <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_20%_30%,rgba(56,189,248,0.05),transparent_50%)] pointer-events-none"></div>
+      {/* Subtle grid background */}
+      <div
+        className="absolute inset-0 opacity-[0.03] pointer-events-none"
+        style={{
+          backgroundImage:
+            'linear-gradient(rgba(255,255,255,0.4) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.4) 1px, transparent 1px)',
+          backgroundSize: '60px 60px',
+        }}
+      />
 
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                <motion.div
-                    initial="hidden"
-                    animate="visible"
-                    variants={fadeInUp}
-                    className="text-center mb-24"
-                >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <PageHeader
+          eyebrow="Connectivity"
+          title="Get In"
+          highlight="Touch"
+          description="Collaborate with the team building tomorrow. Let's start the dialogue."
+          className="mb-7"
+        />
 
-                    <h1 className="text-4xl md:text-5xl font-black mb-8 leading-none tracking-tighter">
-                        GET IN <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-blue-600">TOUCH</span>
-                    </h1>
-                    <p className="text-xl text-gray-400 max-w-2xl mx-auto font-light">
-                        Collaborate with the Us.
-                    </p>
-                </motion.div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          {/* Left Column: Contact Info (Slide from Left) */}
+          <motion.div
+            initial={{ opacity: 0, x: -60 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-5 space-y-3"
+          >
+            {/* Location */}
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.15, duration: 0.6 }}
+              whileHover={{ x: 6, scale: 1.01 }}
+              className="flex items-start gap-3.5 p-3.5 rounded-2xl bg-white/[0.025] border border-white/[0.08] hover:border-white/25 transition-colors group"
+            >
+              <div className="w-9 h-9 rounded-lg bg-sky-500/10 border border-sky-400/20 text-sky-300 flex items-center justify-center flex-shrink-0 mt-0.5 group-hover:bg-sky-400 group-hover:text-neutral-950 transition-colors duration-300">
+                <FiMapPin size={16} />
+              </div>
+              <div>
+                <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-neutral-500 block">
+                  Location
+                </span>
+                <p className="text-sm font-medium text-white mt-0.5 leading-snug">
+                  558 High Level Rd, Pannipitiya, Sri Lanka
+                </p>
+              </div>
+            </motion.div>
 
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-20">
-                    <motion.div
-                        initial={{ opacity: 0, x: -50 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        className="space-y-12"
-                    >
-                        <div>
-                            <h3 className="text-xl font-black text-white mb-4 uppercase tracking-tight">Contact Information</h3>
-                            <p className="text-gray-400 text-sm leading-relaxed mb-8 max-w-sm font-light">
-                                Our team is here to help you
-                            </p>
-                        </div>
-
-                        <div className="space-y-10">
-                            <div className="flex items-center gap-5 group">
-                                <div className="w-12 h-12 bg-neutral-900 rounded-2xl flex items-center justify-center text-sky-500 shadow-lg border border-neutral-800 group-hover:bg-sky-600 group-hover:text-white transition-all duration-300">
-                                    <FiMapPin size={22} />
-                                </div>
-                                <div>
-                                    <h4 className="text-[11px] font-black text-gray-500 uppercase tracking-[0.2em] mb-0.5">Sri Lanka Office</h4>
-                                    <p className="text-base font-bold text-white">558 High Level Rd, Pannipitiya, Sri Lanka</p>
-                                </div>
-                            </div>
-                            <div className="flex items-center gap-5 group">
-                                <div className="w-12 h-12 bg-neutral-900 rounded-2xl flex items-center justify-center text-sky-500 shadow-lg border border-neutral-800 group-hover:bg-sky-600 group-hover:text-white transition-all duration-300">
-                                    <FiMapPin size={22} />
-                                </div>
-                                <div>
-                                    <h4 className="text-[11px] font-black text-gray-500 uppercase tracking-[0.2em] mb-0.5">South Korea Office</h4>
-                                    <p className="text-base font-bold text-white">501, 22-8, Dongbuk-ro 53-gil, Buk-gu, Daegu</p>
-                                </div>
-                            </div>
-                            <div className="flex items-center gap-5 group">
-                                <div className="w-12 h-12 bg-neutral-900 rounded-2xl flex items-center justify-center text-sky-500 shadow-lg border border-neutral-800 group-hover:bg-sky-600 group-hover:text-white transition-all duration-300">
-                                    <FiPhone size={22} />
-                                </div>
-                                <div>
-                                    <h4 className="text-[11px] font-black text-gray-500 uppercase tracking-[0.2em] mb-0.5">Phone</h4>
-                                    <p className="text-base font-bold text-white">+82 10 4832 0845 <br /> +94 77 860 2219</p>
-                                </div>
-                            </div>
-                            <div className="flex items-center gap-5 group">
-                                <div className="w-12 h-12 bg-neutral-900 rounded-2xl flex items-center justify-center text-sky-500 shadow-lg border border-neutral-800 group-hover:bg-sky-600 group-hover:text-white transition-all duration-300">
-                                    <FiMail size={22} />
-                                </div>
-                                <div>
-                                    <h4 className="text-[11px] font-black text-gray-500 uppercase tracking-[0.2em] mb-0.5">email</h4>
-                                    <p className="text-base font-bold text-white">messiorasolutions@gmail.com</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div className="pt-10">
-                            <h4 className="text-sm font-bold text-white uppercase tracking-widest mb-6 border-b border-neutral-800 pb-4 inline-block">Availability</h4>
-                            <div className="flex items-center gap-3 text-sky-500 font-black text-xl">
-                                <FiCheckCircle />
-                                <span>24 / 7 DAYS</span>
-                            </div>
-                        </div>
-                    </motion.div>
-
-                    <motion.div
-                        initial={{ opacity: 0, x: 50 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        className="bg-neutral-900/50 backdrop-blur-xl border border-neutral-800 p-8 md:p-10 rounded-[40px] shadow-2xl relative"
-                    >
-                        <div className="absolute top-0 right-0 w-32 h-32 bg-sky-600/10 blur-[80px] pointer-events-none"></div>
-
-                        <h3 className="text-lg font-black text-white mb-8 tracking-tight uppercase">Send Message</h3>
-
-                        {status && (
-                            <motion.div
-                                initial={{ opacity: 0, scale: 0.95 }}
-                                animate={{ opacity: 1, scale: 1 }}
-                                className={`p-5 mb-8 rounded-2xl border font-bold text-center ${status.includes('Success') ? 'bg-green-500/10 text-green-400 border-green-500/20' : 'bg-red-500/10 text-red-500 border-red-500/20'}`}
-                            >
-                                {status}
-                            </motion.div>
-                        )}
-
-                        <form onSubmit={handleSubmit} className="space-y-8">
-                            <div className="space-y-2">
-                                <label className="text-[12px] font-black text-gray-500 uppercase tracking-[0.2em] ml-1">Name</label>
-                                <input type="text" name="name" value={formData.name} onChange={handleChange} required className="w-full bg-neutral-950 border border-neutral-800 text-white px-5 py-3 text-sm rounded-xl focus:outline-none focus:border-sky-500 transition-colors shadow-inner" placeholder="Your Full Name" />
-                            </div>
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                <div className="space-y-2">
-                                    <label className="text-[12px] font-black text-gray-500 uppercase tracking-[0.2em] ml-1">Email</label>
-                                    <input type="email" name="email" value={formData.email} onChange={handleChange} required className="w-full bg-neutral-950 border border-neutral-800 text-white px-5 py-3 text-sm rounded-xl focus:outline-none focus:border-sky-500 transition-colors shadow-inner" placeholder="name@company.com" />
-                                </div>
-                                <div className="space-y-2">
-                                    <label className="text-[12px] font-black text-gray-500 uppercase tracking-[0.2em] ml-1">Phone</label>
-                                    {PhoneInputComponent && (
-                                        <PhoneInputComponent
-                                            country={'lk'}
-                                            value={formData.phone}
-                                            onChange={phone => setFormData({ ...formData, phone })}
-                                            inputProps={{
-                                                name: 'phone',
-                                                required: true
-                                            }}
-                                            placeholder="+94 71 123 4567"
-                                            containerClass="!w-full"
-                                            inputClass="!w-full !h-[46px] !bg-neutral-950 !border !border-neutral-800 !text-white !pl-12 !pr-5 !py-3 !text-sm !rounded-xl focus:!border-sky-500 transition-colors shadow-inner"
-                                            buttonClass="!bg-neutral-950 !border !border-neutral-800 !rounded-l-xl hover:!bg-neutral-900"
-                                            dropdownClass="!bg-neutral-950 !text-white !border-neutral-800"
-                                            buttonStyle={{ backgroundColor: '#0a0a0a' }}
-                                            dropdownStyle={{ backgroundColor: '#0a0a0a', color: 'white' }}
-                                        />
-                                    )}
-                                </div>
-                            </div>
-                            <div className="space-y-2">
-                                <label className="text-[12px] font-black text-gray-500 uppercase tracking-[0.2em] ml-1">Message</label>
-                                <textarea name="message" value={formData.message} onChange={handleChange} required rows="4" className="w-full bg-neutral-950 border border-neutral-800 text-white px-5 py-3 text-sm rounded-xl resize-none focus:outline-none focus:border-sky-500 transition-colors shadow-inner" placeholder="Project details, technical requirements, or vision..."></textarea>
-                            </div>
-
-                            <motion.button
-                                whileHover={{ scale: 1.02, y: -2 }}
-                                whileTap={{ scale: 0.98 }}
-                                type="submit"
-                                className="w-full bg-gradient-to-r from-sky-500 to-blue-600 text-white font-black py-3.5 rounded-xl shadow-[0_10px_30px_rgba(56,189,248,0.3)] hover:shadow-[0_15px_40px_rgba(56,189,248,0.5)] transition-all flex items-center justify-center gap-2 text-sm tracking-[0.1em]"
-                            >
-                                SUBMIT <FiSend />
-                            </motion.button>
-                        </form>
-                    </motion.div>
+            {/* Phone Numbers */}
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.25, duration: 0.6 }}
+              whileHover={{ x: 6, scale: 1.01 }}
+              className="flex items-start gap-3.5 p-3.5 rounded-2xl bg-white/[0.025] border border-white/[0.08] hover:border-white/25 transition-colors group"
+            >
+              <div className="w-9 h-9 rounded-lg bg-sky-500/10 border border-sky-400/20 text-sky-300 flex items-center justify-center flex-shrink-0 mt-0.5 group-hover:bg-sky-400 group-hover:text-neutral-950 transition-colors duration-300">
+                <FiPhone size={16} />
+              </div>
+              <div>
+                <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-neutral-500 block">
+                  Phone
+                </span>
+                <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 mt-0.5">
+                  <a
+                    href="tel:+821048320845"
+                    className="text-sm font-medium text-white hover:text-neutral-300 transition-colors"
+                  >
+                    +82 10 4832 0845
+                  </a>
+                  <span className="hidden sm:inline text-neutral-500">/</span>
+                  <a
+                    href="tel:+94778602219"
+                    className="text-sm font-medium text-white hover:text-neutral-300 transition-colors"
+                  >
+                    +94 77 860 2219
+                  </a>
                 </div>
+              </div>
+            </motion.div>
+
+            {/* Email */}
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.35, duration: 0.6 }}
+              whileHover={{ x: 6, scale: 1.01 }}
+              className="flex items-start gap-3.5 p-3.5 rounded-2xl bg-white/[0.025] border border-white/[0.08] hover:border-white/25 transition-colors group"
+            >
+              <div className="w-9 h-9 rounded-lg bg-sky-500/10 border border-sky-400/20 text-sky-300 flex items-center justify-center flex-shrink-0 mt-0.5 group-hover:bg-sky-400 group-hover:text-neutral-950 transition-colors duration-300">
+                <FiMail size={16} />
+              </div>
+              <div>
+                <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-neutral-500 block">
+                  Email
+                </span>
+                <a
+                  href="mailto:messiorasolutions@gmail.com"
+                  className="text-sm font-medium text-white hover:text-neutral-300 transition-colors mt-0.5 inline-block break-all"
+                >
+                  messiorasolutions@gmail.com
+                </a>
+              </div>
+            </motion.div>
+
+          </motion.div>
+
+          {/* Right Column: Modern Contact Form (Slide from Right) */}
+          <motion.div
+            initial={{ opacity: 0, x: 60 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-7 rounded-3xl border border-white/[0.09] bg-gradient-to-b from-neutral-900/75 to-[#0b0c10] p-5 sm:p-7 shadow-[0_30px_80px_rgba(0,0,0,0.6)] relative overflow-hidden"
+          >
+            <div className="pb-3.5 mb-4 border-b border-white/[0.08]">
+              <h3 className="text-base font-bold !text-white">Send a Message</h3>
+              <p className="text-xs text-neutral-400 mt-0.5">
+                Tell us about your project and we will get back to you promptly.
+              </p>
             </div>
+
+            <AnimatePresence>
+              {status && (
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.96, y: -6 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  className={`p-3 mb-4 rounded-xl border text-xs font-medium flex items-center gap-2.5 ${
+                    status.includes('Success')
+                      ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30'
+                      : 'bg-red-500/10 text-red-400 border-red-500/30'
+                  }`}
+                >
+                  {status.includes('Success') && <FiCheckCircle className="flex-shrink-0" size={15} />}
+                  <span>{status}</span>
+                </motion.div>
+              )}
+            </AnimatePresence>
+
+            <form onSubmit={handleSubmit} className="space-y-3.5">
+              <motion.div
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                className="space-y-1"
+              >
+                <label className="text-[11px] font-semibold text-neutral-400 uppercase tracking-[0.16em]">
+                  Name
+                </label>
+                <input
+                  type="text"
+                  name="name"
+                  value={formData.name}
+                  onChange={handleChange}
+                  onFocus={() => setFocused('name')}
+                  onBlur={() => setFocused('')}
+                  required
+                  className={inputClass('name')}
+                />
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                className="grid grid-cols-1 sm:grid-cols-2 gap-3.5"
+              >
+                <div className="space-y-1">
+                  <label className="text-[11px] font-semibold text-neutral-400 uppercase tracking-[0.16em]">
+                    Email
+                  </label>
+                  <input
+                    type="email"
+                    name="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    onFocus={() => setFocused('email')}
+                    onBlur={() => setFocused('')}
+                    required
+                    className={inputClass('email')}
+                  />
+                </div>
+                <div className="space-y-1">
+                  <label className="text-[11px] font-semibold text-neutral-400 uppercase tracking-[0.16em]">
+                    Phone
+                  </label>
+                  <input
+                    type="tel"
+                    name="phone"
+                    value={formData.phone}
+                    onChange={handleChange}
+                    onFocus={() => setFocused('phone')}
+                    onBlur={() => setFocused('')}
+                    className={inputClass('phone')}
+                  />
+                </div>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: 0.36, ease: [0.22, 1, 0.36, 1] }}
+                className="space-y-1"
+              >
+                <label className="text-[11px] font-semibold text-neutral-400 uppercase tracking-[0.16em]">
+                  Message
+                </label>
+                <textarea
+                  name="message"
+                  value={formData.message}
+                  onChange={handleChange}
+                  onFocus={() => setFocused('message')}
+                  onBlur={() => setFocused('')}
+                  required
+                  rows="3"
+                  className={`${inputClass('message')} resize-none`}
+                />
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: 0.44, ease: [0.22, 1, 0.36, 1] }}
+                className="pt-1 flex items-center justify-end"
+              >
+                <motion.button
+                  whileHover={{ scale: 1.02, y: -1, boxShadow: '0 14px 36px rgba(255,255,255,0.16)' }}
+                  whileTap={{ scale: 0.98 }}
+                  disabled={submitting}
+                  type="submit"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-white hover:bg-neutral-200 disabled:opacity-60 text-neutral-950 font-semibold text-sm shadow-[0_0_25px_rgba(255,255,255,0.12)] transition-all cursor-pointer w-full sm:w-auto"
+                >
+                  <span>{submitting ? 'Sending...' : 'Send Message'}</span>
+                </motion.button>
+              </motion.div>
+            </form>
+          </motion.div>
         </div>
-    );
+      </div>
+    </div>
+  );
 };
 
 export default Contact;

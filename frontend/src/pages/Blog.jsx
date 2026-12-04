@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { FiCalendar, FiArrowRight } from 'react-icons/fi';
+import PageHeader from '../components/PageHeader';
 
 const Blog = () => {
     const [posts, setPosts] = useState([]);
@@ -40,25 +41,17 @@ const Blog = () => {
     };
 
     return (
-        <div className="pt-32 pb-24 w-full bg-neutral-950 text-white min-h-screen relative overflow-hidden">
+        <div className="pt-28 pb-24 w-full bg-[#0a0a0b] text-white min-h-screen relative overflow-hidden">
             {/* Background Glow */}
-            <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-sky-600/10 rounded-full blur-[120px] pointer-events-none"></div>
+            <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-white/[0.04] rounded-full blur-[120px] pointer-events-none"></div>
 
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                <motion.div
-                    initial="hidden"
-                    animate="visible"
-                    variants={fadeInUp}
-                    className="text-center mb-20"
-                >
-                    <h2 className="text-sm font-bold text-sky-500 tracking-[0.2em] uppercase mb-4">Insights</h2>
-                    <h1 className="text-4xl md:text-5xl font-black mb-6 leading-none text-white">
-                        Latest <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-blue-600">Insights</span>
-                    </h1>
-                    <p className="text-xl text-gray-400 max-w-2xl mx-auto">
-                        Deep dives into technology, engineering leadership, and architectural patterns.
-                    </p>
-                </motion.div>
+                <PageHeader
+                    eyebrow="Insights"
+                    title="Latest"
+                    highlight="Insights"
+                    description="Deep dives into technology, engineering leadership, and architectural patterns."
+                />
 
                 <motion.div
                     initial="hidden"
@@ -71,10 +64,10 @@ const Blog = () => {
                             key={post._id}
                             variants={fadeInUp}
                             whileHover={{ y: -5 }}
-                            className="bg-neutral-900 border border-neutral-800 p-8 rounded-2xl shadow-lg flex flex-col h-full hover:border-sky-500/50 transition-all duration-300 group"
+                            className="bg-neutral-900 border border-neutral-800 p-6 sm:p-8 rounded-2xl shadow-lg flex flex-col h-full hover:border-white/30 transition-all duration-300 group"
                         >
-                            <div className="flex justify-between items-center border-b border-neutral-800 pb-5 mb-5">
-                                <span className="px-4 py-1.5 bg-sky-500/10 text-sky-400 text-xs font-bold tracking-wider uppercase rounded-full border border-sky-500/20 shadow-[0_0_10px_rgba(56,189,248,0.1)]">
+                            <div className="flex flex-wrap justify-between items-center gap-2 border-b border-neutral-800 pb-4 sm:pb-5 mb-4 sm:mb-5">
+                                <span className="px-4 py-1.5 bg-white/10 text-white text-xs font-bold tracking-wider uppercase rounded-full border border-white/20">
                                     {post.category}
                                 </span>
                                 <span className="text-gray-500 text-sm flex items-center gap-2 font-medium">
@@ -83,11 +76,11 @@ const Blog = () => {
                                 </span>
                             </div>
 
-                            <h3 className="text-2xl font-bold mb-4 text-white group-hover:text-sky-400 transition-colors leading-tight">{post.title}</h3>
+                            <h3 className="text-2xl font-bold mb-4 text-white group-hover:text-neutral-200 transition-colors leading-tight">{post.title}</h3>
                             <p className="text-gray-400 flex-grow mb-8 leading-relaxed">{post.content}</p>
 
                             <div className="flex justify-end items-center pt-5 border-t border-neutral-800">
-                                <button className="text-sky-500 font-bold flex items-center group/btn hover:text-sky-400 transition-colors">
+                                <button className="text-white font-bold flex items-center group/btn hover:text-neutral-300 transition-colors">
                                     Read Post <FiArrowRight className="ml-2 group-hover/btn:translate-x-1 transition-transform" />
                                 </button>
                             </div>
