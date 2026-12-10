@@ -8,10 +8,10 @@ import t1 from '../assets/t1.jpeg';
 const LEADERS = [
   {
     name: 'Sankalpa Lokuliyanage',
-    role: 'Founder & CEO',
+    role: 'Founder',
     location: 'SL · South Korea',
     photo: t1,
-    bio: "Leading Messiora's cross-border technology strategy, enterprise architecture, and applied R&D across Sri Lanka and South Korea.",
+    bio: "Driving Messiora's vision, software engineering, and international technology partnerships.",
     qualifications: [
       {
         region: 'United Kingdom',
@@ -32,6 +32,39 @@ const LEADERS = [
         region: 'South Korea',
         title: 'Software & Forest Engineering R&D',
         detail: 'Applied Systems Research & Development',
+      },
+    ],
+  },
+  {
+    name: 'Dilon Abishek',
+    role: 'Co-Founder & Director',
+    location: 'South Korea',
+    photo: '/dilon.jpg',
+    bio: 'Legal and Visa Consultant Korea, guiding cross-border legal compliance, immigration, and international advisory operations.',
+    qualifications: [
+      {
+        region: 'South Korea',
+        title: 'Legal and Visa Consultant Korea',
+        detail: 'Cross-Border Legal & Immigration Advisory',
+      },
+    ],
+  },
+  {
+    name: 'Prof. Vinuri Karunarathne',
+    role: 'Advisor',
+    location: 'South Korea',
+    photo: '/vinuri.jpg',
+    bio: 'Professor at Yeungjin University, bringing academic leadership and civil engineering research expertise from South Korea.',
+    qualifications: [
+      {
+        region: 'South Korea',
+        title: 'Professor at Yeungjin University',
+        detail: 'Academic & Research Leadership',
+      },
+      {
+        region: 'South Korea',
+        title: 'Ph.D. in Civil Engineering',
+        detail: 'Kyungpook National University, South Korea',
       },
     ],
   },
@@ -110,7 +143,7 @@ export default function About() {
               <ul className="space-y-2.5 mb-8 border-l border-sky-400/30 pl-4">
                 {[
                   'Cross-border technology teams operating across Sri Lanka and South Korea.',
-                  'Connected delivery spanning web, mobile, automation, POS, and hardware.',
+                  'Connected delivery spanning web, mobile, AI integrations, automation, POS, and hardware.',
                   'Trusted by growing businesses locally and internationally.',
                 ].map((point, idx) => (
                   <motion.li
@@ -173,8 +206,12 @@ export default function About() {
           </FadeIn>
 
           <div
-            className={`grid grid-cols-1 gap-6 lg:gap-8 items-stretch ${
-              LEADERS.length > 1 ? 'lg:grid-cols-2' : ''
+            className={`grid grid-cols-1 gap-6 lg:gap-6 items-start ${
+              LEADERS.length >= 3
+                ? 'lg:grid-cols-3'
+                : LEADERS.length === 2
+                  ? 'lg:grid-cols-2'
+                  : ''
             }`}
           >
             {LEADERS.map((leader, leaderIdx) => (
@@ -184,12 +221,12 @@ export default function About() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.6, delay: leaderIdx * 0.12, ease: [0.22, 1, 0.36, 1] }}
-                className="relative rounded-3xl border border-white/[0.09] bg-gradient-to-b from-neutral-900/75 to-[#0b0c10] p-6 sm:p-8 shadow-[0_30px_80px_rgba(0,0,0,0.6)] flex flex-col justify-between overflow-hidden"
+                className="relative rounded-3xl border border-white/[0.09] hover:border-sky-400/25 transition-colors duration-300 bg-gradient-to-b from-neutral-900/75 to-[#0b0c10] p-6 sm:p-7 shadow-[0_30px_80px_rgba(0,0,0,0.6)] flex flex-col justify-between overflow-hidden"
               >
-                <div>
+                <div className="flex flex-col h-full">
                   {/* Top Profile Header: Studio Portrait + Name & Bio */}
-                  <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5">
-                    <div className="relative p-1 rounded-2xl bg-gradient-to-b from-sky-400/35 via-blue-500/15 to-white/[0.03] shadow-[0_14px_36px_rgba(0,0,0,0.5)] flex-shrink-0">
+                  <div className="flex flex-col items-center text-center gap-4">
+                    <div className="relative p-1 rounded-2xl bg-gradient-to-b from-sky-400/40 via-blue-500/15 to-white/[0.03] shadow-[0_14px_36px_rgba(0,0,0,0.5)] flex-shrink-0">
                       <div className="w-24 h-28 sm:w-28 sm:h-32 rounded-xl overflow-hidden bg-neutral-950 flex items-center justify-center">
                         {leader.photo ? (
                           <img
@@ -203,24 +240,21 @@ export default function About() {
                       </div>
                     </div>
 
-                    <div className="text-center sm:text-left">
+                    <div>
                       <h3
-                        className="text-xl sm:text-2xl font-bold !text-white tracking-tight"
+                        className="text-xl font-bold !text-white tracking-tight"
                         style={{ fontFamily: 'var(--font-display)' }}
                       >
                         {leader.name}
                       </h3>
 
-                      <div className="mt-2 flex flex-wrap justify-center sm:justify-start gap-1.5">
+                      <div className="mt-2 flex flex-wrap justify-center gap-1.5">
                         <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-sky-500/10 border border-sky-400/20 text-sky-300">
                           {leader.role}
                         </span>
-                        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-white/[0.04] border border-white/[0.08] text-neutral-400">
-                          {leader.location}
-                        </span>
                       </div>
 
-                      <p className="text-neutral-400 text-xs sm:text-[13px] leading-relaxed mt-3 max-w-2xl">
+                      <p className="text-neutral-400 text-xs sm:text-[13px] leading-relaxed mt-3 max-w-sm mx-auto">
                         {leader.bio}
                       </p>
                     </div>
@@ -230,13 +264,7 @@ export default function About() {
 
                   {/* Stacked Qualifications or Placeholder */}
                   {leader.qualifications.length > 0 ? (
-                    <div
-                      className={
-                        LEADERS.length === 1
-                          ? 'grid grid-cols-1 md:grid-cols-2 gap-3'
-                          : 'space-y-2'
-                      }
-                    >
+                    <div className="grid grid-cols-1 gap-2.5">
                       {leader.qualifications.map((q, idx) => (
                         <motion.div
                           key={q.title}
@@ -244,15 +272,15 @@ export default function About() {
                           whileInView={{ opacity: 1, x: 0 }}
                           viewport={{ once: true, amount: 0.15 }}
                           transition={{ duration: 0.4, delay: 0.1 + idx * 0.07, ease: [0.22, 1, 0.36, 1] }}
-                          className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-white/[0.025] border border-white/[0.08] hover:border-sky-400/30 hover:bg-white/[0.04] transition-all duration-300"
+                          className="flex flex-col justify-between gap-2.5 p-3.5 rounded-xl bg-white/[0.025] border border-white/[0.08] hover:border-sky-400/30 hover:bg-white/[0.04] transition-all duration-300"
                         >
                           <div>
                             <h4 className="text-xs font-semibold !text-white leading-snug">{q.title}</h4>
-                            <p className="text-[11px] text-neutral-400 leading-snug">{q.detail}</p>
+                            <p className="text-[11px] text-neutral-400 leading-snug mt-0.5">{q.detail}</p>
+                            <span className="inline-block mt-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-sky-400/85">
+                              {q.region}
+                            </span>
                           </div>
-                          <span className="self-start sm:self-center flex-shrink-0 text-[9px] font-mono uppercase tracking-wider text-neutral-400 bg-white/[0.05] border border-white/[0.08] px-2 py-0.5 rounded-full">
-                            {q.region}
-                          </span>
                         </motion.div>
                       ))}
                     </div>
