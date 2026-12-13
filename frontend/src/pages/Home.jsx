@@ -163,9 +163,9 @@ export default function Home() {
               initial={{ opacity: 0, y: 20, filter: 'blur(4px)' }}
               animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
               transition={{ duration: 0.75, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              className="text-sm sm:text-lg text-neutral-300 max-w-xs sm:max-w-lg lg:max-w-xl mx-auto lg:mx-0 mt-4 sm:mt-5 leading-relaxed"
+              className="text-xs sm:text-base text-neutral-300 max-w-xs sm:max-w-lg lg:max-w-xl mx-auto lg:mx-0 mt-4 sm:mt-5 leading-relaxed"
             >
-              Industrial automation, AI integration, and enterprise software crafted as one unified stack.
+              From AI &amp; industrial automation to custom web &amp; mobile software, process workflows, enterprise integration, smart hardware, and digital transformation, all crafted as one unified stack.
             </motion.p>
 
             <motion.div

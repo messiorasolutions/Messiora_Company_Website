@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import worldMapImg from '../assets/a80503e179ffff4ff39ef7b6b5dadb97.jpg';
 import slFlag from '../assets/sl.jpg';
 import koreaFlag from '../assets/korea.jpg';
+import singaporeFlag from '../assets/singapore.png';
 import ausiFlag from '../assets/ausi.jpg';
 
 /* ─── Country Presence Data (percentage coordinates matched to worldMapImg) ─── */
@@ -25,6 +26,16 @@ const PRESENCE_COUNTRIES = [
       'Delivering enterprise platforms, POS solutions, and custom digital systems for clients and organizations in South Korea.',
     pin: { x: 77.8, y: 44.5 },
     flag: koreaFlag,
+  },
+  {
+    id: 'singapore',
+    name: 'Singapore',
+    role: 'Client Delivery',
+    description:
+      'Delivering modern web platforms and digital hospitality experiences, including Hub & Spoke Cafe, for clients in Singapore.',
+    pin: { x: 77.8, y: 60.5 },
+    flag: singaporeFlag,
+    labelPlacement: 'top',
   },
   {
     id: 'australia',
@@ -88,7 +99,7 @@ export default function GlobalPresence() {
             {/* Map Image (Monochrome silver-gray mix with smooth radial/edge fade) */}
             <img
               src={worldMapImg}
-              alt="Messiora Global Presence World Map highlighting Sri Lanka, South Korea, and Australia"
+              alt="Messiora Global Presence World Map highlighting Sri Lanka, South Korea, Singapore, and Australia"
               className="w-full h-auto block select-none grayscale contrast-125 brightness-95"
               style={{
                 maskImage: 'radial-gradient(ellipse 88% 80% at 52% 52%, black 50%, transparent 98%)',
@@ -107,7 +118,7 @@ export default function GlobalPresence() {
               preserveAspectRatio="none"
               className="pointer-events-none absolute inset-0 w-full h-full"
             >
-              {/* Network Connection Arcs between the 3 countries */}
+              {/* Network Connection Arcs between the 4 countries */}
               <g
                 fill="none"
                 stroke="rgba(255,255,255,0.45)"
@@ -115,8 +126,11 @@ export default function GlobalPresence() {
                 strokeDasharray="0.8 0.8"
               >
                 <path d="M 71.2 58.8 Q 74.5 49 77.8 44.5" />
-                <path d="M 71.2 58.8 Q 78 69 84.5 77.5" />
-                <path d="M 77.8 44.5 Q 83 60 84.5 77.5" />
+                <path d="M 71.2 58.8 Q 74.6 61.2 77.8 60.5" />
+                <path d="M 77.8 44.5 Q 79.4 52.5 77.8 60.5" />
+                <path d="M 77.8 60.5 Q 81.8 68.5 84.5 77.5" />
+                <path d="M 71.2 58.8 Q 77.2 70 84.5 77.5" />
+                <path d="M 77.8 44.5 Q 83.5 60 84.5 77.5" />
               </g>
 
               {/* Active Leader Line from selected pin to Floating Card on left (desktop) */}
@@ -178,7 +192,9 @@ export default function GlobalPresence() {
 
                   {/* Country Label Pill (hidden on very small phones to prevent overlap; shown on sm+) */}
                   <span
-                    className={`hidden sm:inline-block absolute left-1/2 -translate-x-1/2 top-6 whitespace-nowrap px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold border shadow-md transition-all duration-300 ${
+                    className={`hidden sm:inline-block absolute left-1/2 -translate-x-1/2 ${
+                      country.labelPlacement === 'top' ? 'bottom-6' : 'top-6'
+                    } whitespace-nowrap px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold border shadow-md transition-all duration-300 ${
                       isSelected
                         ? 'bg-white text-neutral-950 border-white'
                         : 'bg-neutral-950/90 text-neutral-200 border-white/25 group-hover:bg-white group-hover:text-neutral-950'
