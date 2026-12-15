@@ -3,7 +3,7 @@ import PageHeader from '../components/PageHeader';
 
 const PrivacyPolicy = () => {
   return (
-    <div className="pt-28 pb-24 w-full bg-[#0a0a0b] text-white min-h-screen">
+    <div className="pt-24 sm:pt-28 pb-16 sm:pb-24 w-full bg-[#0a0a0b] text-white min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <PageHeader
           eyebrow="Legal"
@@ -11,7 +11,7 @@ const PrivacyPolicy = () => {
           highlight="Policy"
           description="Effective Date: April 2026"
         />
-        <div className="max-w-3xl space-y-8 text-base leading-relaxed text-neutral-300">
+        <div className="max-w-3xl space-y-7 sm:space-y-8 text-sm sm:text-base leading-relaxed text-neutral-300">
         <section>
           <h2 className="text-2xl font-semibold mb-2 text-white">1. Introduction</h2>
           <p>

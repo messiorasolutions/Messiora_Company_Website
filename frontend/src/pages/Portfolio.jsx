@@ -2,17 +2,18 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiExternalLink, FiLayers, FiGrid } from 'react-icons/fi';
 
-import edugateImg from '../assets/edugateglobal.png';
+import edugateImg from '../assets/edugateglobal.webp';
 import hubnspokeImg from '../assets/hubnspoke.jpg';
 import kmartImg from '../assets/kmart.jpg';
-import easyautoImg from '../assets/easyauto.png';
-import mahaviharayaImg from '../assets/mahaviharaya.png';
-import sanghaconferenceImg from '../assets/sanghaconference.png';
-import taprobaneImg from '../assets/taprobane.png';
-import skImg from '../assets/sk.png';
+import easyautoImg from '../assets/easyauto.webp';
+import mahaviharayaImg from '../assets/mahaviharaya.webp';
+import sanghaconferenceImg from '../assets/sanghaconference.webp';
+import taprobaneImg from '../assets/taprobane.webp';
+import skImg from '../assets/sk.webp';
 import WebShowcase from '../components/WebShowcase';
 import MobileShowcase from '../components/MobileShowcase';
 import PageHeader from '../components/PageHeader';
+import SmoothImage from '../components/SmoothImage';
 
 const Portfolio = () => {
   const [projects, setProjects] = useState([]);
@@ -283,7 +284,7 @@ const Portfolio = () => {
   };
 
   return (
-    <div className="pt-28 pb-12 w-full bg-neutral-950 text-white min-h-screen relative overflow-x-clip">
+    <div className="pt-24 sm:pt-28 pb-12 w-full bg-neutral-950 text-white min-h-screen relative overflow-x-clip">
       {/* BG */}
       <div className="absolute top-0 right-0 w-[700px] h-[700px] bg-sky-500/[0.045] rounded-full blur-[150px] pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-blue-500/[0.04] rounded-full blur-[120px] pointer-events-none" />
@@ -348,7 +349,7 @@ const Portfolio = () => {
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: 12 }}
                   transition={{ duration: 0.25 }}
-                  className="flex-shrink-0"
+                  className="w-full sm:w-auto flex justify-center sm:justify-start flex-shrink-0"
                 >
                   <div className="inline-flex items-center gap-1 p-1.5 rounded-2xl bg-neutral-900/80 border border-white/[0.08] backdrop-blur-md">
                     {[
@@ -438,13 +439,19 @@ const Portfolio = () => {
                       }}
                     />
                     <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.05),transparent_70%)]" />
-                    <motion.img
-                      src={project.imageUrl}
-                      alt={project.title}
-                      className="relative z-10 max-h-28 w-auto max-w-full object-contain drop-shadow-[0_10px_24px_rgba(0,0,0,0.6)]"
+                    <motion.div
                       animate={{ scale: hoveredId === project._id ? 1.07 : 1 }}
                       transition={{ duration: 0.45, ease: 'easeOut' }}
-                    />
+                      className="relative z-10 flex items-center justify-center max-h-28 max-w-full"
+                    >
+                      <SmoothImage
+                        src={project.imageUrl}
+                        alt={project.title}
+                        showPlaceholder={false}
+                        eager={index < 4}
+                        className="max-h-28 w-auto max-w-full object-contain drop-shadow-[0_10px_24px_rgba(0,0,0,0.6)]"
+                      />
+                    </motion.div>
                   </div>
 
                   {/* Title & Description */}

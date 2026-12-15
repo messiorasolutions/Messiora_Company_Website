@@ -1,14 +1,15 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import SmoothImage from './SmoothImage';
 
-import edugateImg from '../assets/edugateglobal.png';
+import edugateImg from '../assets/edugateglobal.webp';
 import hubnspokeImg from '../assets/hubnspoke.jpg';
 import kmartImg from '../assets/kmart.jpg';
-import easyautoImg from '../assets/easyauto.png';
-import mahaviharayaImg from '../assets/mahaviharaya.png';
-import sanghaconferenceImg from '../assets/sanghaconference.png';
-import taprobaneImg from '../assets/taprobane.png';
-import skImg from '../assets/sk.png';
+import easyautoImg from '../assets/easyauto.webp';
+import mahaviharayaImg from '../assets/mahaviharaya.webp';
+import sanghaconferenceImg from '../assets/sanghaconference.webp';
+import taprobaneImg from '../assets/taprobane.webp';
+import skImg from '../assets/sk.webp';
 
 const CLIENT_LOGOS = [
   { name: 'Edugate Global', logo: edugateImg },
@@ -55,9 +56,11 @@ export default function ClientLogos() {
               title={client.name}
               className="flex items-center justify-center flex-shrink-0 px-2 opacity-75 hover:opacity-100 hover:scale-105 transition-all duration-300"
             >
-              <img
+              <SmoothImage
                 src={client.logo}
                 alt={client.name}
+                showPlaceholder={false}
+                eager
                 className="h-12 sm:h-14 w-auto max-w-[140px] object-contain rounded-lg"
                 draggable={false}
               />

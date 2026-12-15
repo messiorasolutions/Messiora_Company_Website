@@ -67,7 +67,7 @@ const Jobs = () => {
   };
 
   const inputClass =
-    'w-full bg-[#090a0d] border border-white/[0.09] text-white px-3.5 py-2.5 text-sm rounded-xl focus:outline-none focus:border-sky-400/70 focus:ring-1 focus:ring-sky-400/25 transition-all placeholder:text-neutral-600';
+    'w-full bg-[#090a0d] border border-white/[0.09] text-white px-3.5 py-2.5 text-base sm:text-sm rounded-xl focus:outline-none focus:border-sky-400/70 focus:ring-1 focus:ring-sky-400/25 transition-all placeholder:text-neutral-600';
 
   return (
     <div className="pt-24 sm:pt-28 pb-14 sm:pb-16 w-full bg-[#0a0a0b] text-white min-h-screen relative overflow-hidden">

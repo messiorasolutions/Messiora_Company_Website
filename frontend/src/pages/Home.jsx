@@ -150,7 +150,7 @@ export default function Home() {
               initial={{ opacity: 0, y: 26, filter: 'blur(8px)' }}
               animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
               transition={{ duration: 0.75, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-              className="text-[2rem] sm:text-5xl xl:text-6xl font-bold tracking-tight leading-[1.08] text-white"
+              className="text-3xl sm:text-5xl md:text-6xl xl:text-6xl font-bold tracking-tight leading-[1.08] text-white"
               style={{ fontFamily: 'var(--font-display)' }}
             >
               Intelligent Systems.{' '}
@@ -163,7 +163,7 @@ export default function Home() {
               initial={{ opacity: 0, y: 20, filter: 'blur(4px)' }}
               animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
               transition={{ duration: 0.75, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              className="text-xs sm:text-base text-neutral-300 max-w-xs sm:max-w-lg lg:max-w-xl mx-auto lg:mx-0 mt-4 sm:mt-5 leading-relaxed"
+              className="text-sm sm:text-base text-neutral-300 max-w-md sm:max-w-lg lg:max-w-xl mx-auto lg:mx-0 mt-4 sm:mt-5 leading-relaxed"
             >
               From AI &amp; industrial automation to custom web &amp; mobile software, process workflows, enterprise integration, smart hardware, and digital transformation, all crafted as one unified stack.
             </motion.p>
@@ -286,19 +286,19 @@ export default function Home() {
             <p className="text-neutral-400 text-sm sm:text-base max-w-md mx-auto mb-9 leading-relaxed">
               Tell us what you need. We’ll help you build, launch, and grow it smoothly.
             </p>
-            <div className="flex flex-wrap items-center justify-center gap-4">
-              <Link to="/contact">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+              <Link to="/contact" className="w-full sm:w-auto">
                 <motion.button
                   whileHover={{ scale: 1.04 }}
                   whileTap={{ scale: 0.98 }}
-                  className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-white text-neutral-950 font-semibold text-sm hover:bg-neutral-200 transition-colors shadow-[0_0_40px_rgba(255,255,255,0.15)] cursor-pointer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-white text-neutral-950 font-semibold text-sm hover:bg-neutral-200 transition-colors shadow-[0_0_40px_rgba(255,255,255,0.15)] cursor-pointer"
                 >
                   Start a Project <FiArrowRight />
                 </motion.button>
               </Link>
               <Link
                 to="/portfolio"
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-white/15 bg-white/[0.04] hover:bg-white/[0.1] hover:border-white/30 text-white font-medium text-sm transition-all"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full border border-white/15 bg-white/[0.04] hover:bg-white/[0.1] hover:border-white/30 text-white font-medium text-sm transition-all"
               >
                 View Our Work
               </Link>

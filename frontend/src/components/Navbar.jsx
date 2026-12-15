@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiMenu, FiX } from 'react-icons/fi';
-import messioraLogo from '../assets/MESSIORA.png';
+import MessioraLogo from './MessioraLogo';
 
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
@@ -16,6 +16,10 @@ const Navbar = () => {
         window.addEventListener('scroll', handleScroll);
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
+
+    useEffect(() => {
+        setIsOpen(false);
+    }, [location.pathname]);
 
     const links = [
         { name: 'Home', path: '/' },
@@ -31,12 +35,8 @@ const Navbar = () => {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex justify-between items-center">
                     <div className="flex items-center">
-                        <Link to="/" onClick={() => setIsOpen(false)} className="flex items-center group">
-                            <img
-                                src={messioraLogo}
-                                alt="MESSIORA SOLUTIONS"
-                                className="h-9 sm:h-11 lg:h-12 w-auto object-contain brightness-125 drop-shadow-[0_0_12px_rgba(56,189,248,0.25)] group-hover:scale-105 transition-all duration-300"
-                            />
+                        <Link to="/" onClick={() => setIsOpen(false)} aria-label="MESSIORA SOLUTIONS Home" className="flex items-center group">
+                            <MessioraLogo variant="nav" />
                         </Link>
                     </div>
 

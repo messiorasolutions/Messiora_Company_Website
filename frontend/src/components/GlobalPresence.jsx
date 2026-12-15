@@ -1,11 +1,12 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import SmoothImage from './SmoothImage';
 
-import worldMapImg from '../assets/a80503e179ffff4ff39ef7b6b5dadb97.jpg';
-import slFlag from '../assets/sl.jpg';
-import koreaFlag from '../assets/korea.jpg';
-import singaporeFlag from '../assets/singapore.png';
-import ausiFlag from '../assets/ausi.jpg';
+import worldMapImg from '../assets/a80503e179ffff4ff39ef7b6b5dadb97.webp';
+import slFlag from '../assets/sl.webp';
+import koreaFlag from '../assets/korea.webp';
+import singaporeFlag from '../assets/singapore.webp';
+import ausiFlag from '../assets/ausi.webp';
 
 /* ─── Country Presence Data (percentage coordinates matched to worldMapImg) ─── */
 const PRESENCE_COUNTRIES = [
@@ -53,6 +54,14 @@ export default function GlobalPresence() {
   const activeCountry =
     PRESENCE_COUNTRIES.find((c) => c.id === activeId) || PRESENCE_COUNTRIES[0];
 
+  // Preload all flag banners so switching countries is instant
+  useEffect(() => {
+    PRESENCE_COUNTRIES.forEach((c) => {
+      const img = new Image();
+      img.src = c.flag;
+    });
+  }, []);
+
   return (
     <section className="pt-10 pb-8 sm:pt-12 sm:pb-10 relative overflow-hidden bg-[#0a0a0b] text-white border-y border-white/[0.06]">
       {/* Subtle architectural dot grid */}
@@ -93,13 +102,15 @@ export default function GlobalPresence() {
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="relative w-full -mt-4 sm:-mt-14 lg:-mt-24"
+          className="relative w-full mt-2 sm:-mt-8 md:-mt-12 lg:-mt-24"
         >
           <div className="relative w-full">
             {/* Map Image (Monochrome silver-gray mix with smooth radial/edge fade) */}
-            <img
+            <SmoothImage
               src={worldMapImg}
               alt="Messiora Global Presence World Map highlighting Sri Lanka, South Korea, Singapore, and Australia"
+              showPlaceholder={false}
+              eager
               className="w-full h-auto block select-none grayscale contrast-125 brightness-95"
               style={{
                 maskImage: 'radial-gradient(ellipse 88% 80% at 52% 52%, black 50%, transparent 98%)',
@@ -168,7 +179,7 @@ export default function GlobalPresence() {
                   onClick={() => setActiveId(country.id)}
                   onMouseEnter={() => setActiveId(country.id)}
                   style={{ left: `${country.pin.x}%`, top: `${country.pin.y}%` }}
-                  className="absolute -translate-x-1/2 -translate-y-1/2 z-10 group cursor-pointer focus:outline-none"
+                  className="absolute -translate-x-1/2 -translate-y-1/2 -m-2 p-2 z-10 group cursor-pointer focus:outline-none"
                   aria-label={`Select ${country.name}`}
                 >
                   {/* Pulsing ring */}
@@ -219,9 +230,11 @@ export default function GlobalPresence() {
                 >
                   {/* Flag Banner */}
                   <div className="h-36 w-full overflow-hidden border-b border-neutral-200 bg-neutral-100 relative">
-                    <img
+                    <SmoothImage
                       src={activeCountry.flag}
                       alt={`${activeCountry.name} flag`}
+                      eager
+                      wrapperClassName="w-full h-full"
                       className="w-full h-full object-cover"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent pointer-events-none" />
@@ -274,9 +287,11 @@ export default function GlobalPresence() {
                 className="bg-white rounded-2xl border border-neutral-200 shadow-lg overflow-hidden"
               >
                 <div className="h-36 sm:h-44 w-full overflow-hidden border-b border-neutral-200 bg-neutral-100 relative">
-                  <img
+                  <SmoothImage
                     src={activeCountry.flag}
                     alt={`${activeCountry.name} flag`}
+                    eager
+                    wrapperClassName="w-full h-full"
                     className="w-full h-full object-cover"
                   />
                 </div>
