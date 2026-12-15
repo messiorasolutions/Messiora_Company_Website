@@ -27,32 +27,93 @@ const Jobs = () => {
     }
   };
 
-  const API = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+  const API = import.meta.env.VITE_API_URL;
+  const CAREERS_EMAIL = 'messiorasolutions@gmail.com';
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setSubmitting(true);
     setStatus('');
     try {
-      let cvUrl = '';
-      if (file) {
-        const fd = new FormData();
-        fd.append('cv', file);
-        const uploadRes = await fetch(`${API}/api/upload/cv`, {
+      // 1. Use backend API when VITE_API_URL is configured
+      if (API) {
+        let cvUrl = '';
+        if (file) {
+          const fd = new FormData();
+          fd.append('cv', file);
+          const uploadRes = await fetch(`${API}/api/upload/cv`, {
+            method: 'POST',
+            body: fd,
+          });
+          const uploadData = await uploadRes.json();
+          cvUrl = uploadData.url;
+        }
+
+        const res = await fetch(`${API}/api/jobs`, {
           method: 'POST',
-          body: fd,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...formData, cvUrl: cvUrl || '/placeholder.pdf' }),
         });
-        const uploadData = await uploadRes.json();
-        cvUrl = uploadData.url;
+
+        if (res.ok) {
+          setStatus('Application submitted successfully! Our team will be in touch.');
+          setFormData({ jobTitle: '', applicantName: '', email: '', phone: '' });
+          setFile(null);
+          return;
+        }
       }
 
-      const res = await fetch(`${API}/api/jobs`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...formData, cvUrl: cvUrl || '/placeholder.pdf' }),
-      });
+      // 2. Temporary zero-backend mode: Netlify Forms (stores CV file) + FormSubmit email alert
+      const isLocal =
+        window.location.hostname === 'localhost' ||
+        window.location.hostname === '127.0.0.1';
 
-      if (res.ok) {
+      let delivered = false;
+
+      if (!isLocal) {
+        try {
+          const netlifyFd = new FormData();
+          netlifyFd.append('form-name', 'careers');
+          netlifyFd.append('jobTitle', formData.jobTitle);
+          netlifyFd.append('applicantName', formData.applicantName);
+          netlifyFd.append('email', formData.email);
+          netlifyFd.append('phone', formData.phone);
+          if (file) netlifyFd.append('cv', file);
+
+          const netlifyRes = await fetch('/', {
+            method: 'POST',
+            body: netlifyFd,
+          });
+          if (netlifyRes.ok) delivered = true;
+        } catch {
+          // Fall through to FormSubmit
+        }
+      }
+
+      try {
+        const emailRes = await fetch(`https://formsubmit.co/ajax/${CAREERS_EMAIL}`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            _subject: `New Career Application: ${formData.jobTitle} — ${formData.applicantName}`,
+            _template: 'table',
+            _captcha: 'false',
+            Position: formData.jobTitle,
+            Applicant: formData.applicantName,
+            Email: formData.email,
+            Phone: formData.phone || 'Not provided',
+            CV_File: file ? `${file.name} (stored in Netlify Forms)` : 'Not attached',
+          }),
+        });
+        if (emailRes.ok) delivered = true;
+      } catch {
+        // Handled below if neither succeeded
+      }
+
+      if (delivered) {
         setStatus('Application submitted successfully! Our team will be in touch.');
         setFormData({ jobTitle: '', applicantName: '', email: '', phone: '' });
         setFile(null);

@@ -11,19 +11,78 @@ const Contact = () => {
 
   const handleChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value });
 
-  const API = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+  const API = import.meta.env.VITE_API_URL;
+  const CONTACT_EMAIL = 'messiorasolutions@gmail.com';
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setSubmitting(true);
     setStatus('');
     try {
-      const res = await fetch(`${API}/api/contact`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
-      });
-      if (res.ok) {
+      // 1. Use backend API when VITE_API_URL is configured
+      if (API) {
+        const res = await fetch(`${API}/api/contact`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(formData),
+        });
+        if (res.ok) {
+          setStatus('Success! Your message has been sent to our team.');
+          setFormData({ name: '', email: '', phone: '', message: '' });
+          return;
+        }
+      }
+
+      // 2. Temporary zero-backend mode: Netlify Forms (in production) + FormSubmit email delivery
+      const isLocal =
+        window.location.hostname === 'localhost' ||
+        window.location.hostname === '127.0.0.1';
+
+      let delivered = false;
+
+      if (!isLocal) {
+        try {
+          const netlifyBody = new URLSearchParams({
+            'form-name': 'contact',
+            name: formData.name,
+            email: formData.email,
+            phone: formData.phone,
+            message: formData.message,
+          });
+          const netlifyRes = await fetch('/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: netlifyBody.toString(),
+          });
+          if (netlifyRes.ok) delivered = true;
+        } catch {
+          // Fall through to FormSubmit
+        }
+      }
+
+      try {
+        const emailRes = await fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            _subject: `New Messiora Contact Inquiry from ${formData.name}`,
+            _template: 'table',
+            _captcha: 'false',
+            Name: formData.name,
+            Email: formData.email,
+            Phone: formData.phone || 'Not provided',
+            Message: formData.message,
+          }),
+        });
+        if (emailRes.ok) delivered = true;
+      } catch {
+        // Handled below if neither succeeded
+      }
+
+      if (delivered) {
         setStatus('Success! Your message has been sent to our team.');
         setFormData({ name: '', email: '', phone: '', message: '' });
       } else {
