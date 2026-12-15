@@ -2,8 +2,9 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { FiArrowRight, FiUser } from 'react-icons/fi';
-import messioraOfficeImg from '../assets/messiora-office.jpg';
-import t1 from '../assets/t1.jpeg';
+import SmoothImage from '../components/SmoothImage';
+import messioraOfficeImg from '../assets/messiora-office.webp';
+import t1 from '../assets/t1.webp';
 
 const LEADERS = [
   {
@@ -39,7 +40,7 @@ const LEADERS = [
     name: 'Dilon Abishek',
     role: 'Co-Founder & Director',
     location: 'South Korea',
-    photo: '/dilon.jpg',
+    photo: '/dilon.webp',
     bio: 'Legal and Visa Consultant Korea, guiding cross-border legal compliance, immigration, and international advisory operations.',
     qualifications: [
       {
@@ -53,7 +54,7 @@ const LEADERS = [
     name: 'Prof. Vinuri Karunarathne',
     role: 'Advisor',
     location: 'South Korea',
-    photo: '/vinuri.jpg',
+    photo: '/vinuri.webp',
     bio: 'Professor at Yeungjin University, bringing academic leadership and civil engineering research expertise from South Korea.',
     qualifications: [
       {
@@ -84,7 +85,7 @@ const FadeIn = ({ children, className = '', delay = 0 }) => (
 
 export default function About() {
   return (
-    <div className="pt-20 pb-16 w-full bg-[#0a0a0b] text-white min-h-screen relative overflow-hidden">
+    <div className="pt-24 sm:pt-28 pb-16 w-full bg-[#0a0a0b] text-white min-h-screen relative overflow-hidden">
       {/* Subtle Ambient Glow */}
       <div
         className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[400px] rounded-full blur-[160px]"
@@ -92,18 +93,18 @@ export default function About() {
       />
 
       {/* =================== DARK MAIN SECTION (COLLAGE + STORY) =================== */}
-      <section className="pt-4 pb-10 sm:pt-6 sm:pb-12 bg-[#0a0a0b] relative z-10">
+      <section className="pt-2 pb-10 sm:pt-4 sm:pb-12 bg-[#0a0a0b] relative z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-14 items-center">
             {/* Left: Single Architectural Editorial Visual */}
-            <FadeIn className="lg:col-span-6 px-3 sm:px-0">
-              <div className="relative max-w-md mx-auto">
+            <FadeIn className="lg:col-span-6 px-2 sm:px-0">
+              <div className="relative max-w-sm sm:max-w-md mx-auto">
                 {/* Offset Asymmetric Wireframe Frame */}
-                <div className="pointer-events-none absolute inset-0 translate-x-4 translate-y-4 rounded-tl-[84px] rounded-br-[84px] rounded-tr-2xl rounded-bl-2xl border border-sky-400/20 bg-sky-500/[0.02]" />
+                <div className="pointer-events-none absolute inset-0 translate-x-2.5 translate-y-2.5 sm:translate-x-4 sm:translate-y-4 rounded-tl-[56px] rounded-br-[56px] sm:rounded-tl-[84px] sm:rounded-br-[84px] rounded-tr-2xl rounded-bl-2xl border border-sky-400/20 bg-sky-500/[0.02]" />
 
                 {/* Subtle Top-Left Architectural Dot Grid Accent */}
                 <div
-                  className="pointer-events-none absolute -top-5 -left-5 w-28 h-28 opacity-35 -z-10"
+                  className="pointer-events-none absolute -top-4 -left-4 sm:-top-5 sm:-left-5 w-24 h-24 sm:w-28 sm:h-28 opacity-35 -z-10"
                   style={{
                     backgroundImage: 'radial-gradient(rgba(255,255,255,0.45) 1px, transparent 1px)',
                     backgroundSize: '12px 12px',
@@ -111,10 +112,12 @@ export default function About() {
                 />
 
                 {/* Main Sculpted Asymmetric Image Container */}
-                <div className="relative overflow-hidden rounded-tl-[84px] rounded-br-[84px] rounded-tr-2xl rounded-bl-2xl border border-white/[0.14] bg-neutral-950 shadow-[0_30px_80px_rgba(0,0,0,0.75)] aspect-[4/5] group">
-                  <img
+                <div className="relative overflow-hidden rounded-tl-[56px] rounded-br-[56px] sm:rounded-tl-[84px] sm:rounded-br-[84px] rounded-tr-2xl rounded-bl-2xl border border-white/[0.14] bg-neutral-950 shadow-[0_30px_80px_rgba(0,0,0,0.75)] aspect-[4/5] group">
+                  <SmoothImage
                     src={messioraOfficeImg}
                     alt="Messiora Solutions Office"
+                    eager
+                    wrapperClassName="w-full h-full"
                     className="w-full h-full object-cover object-center contrast-[1.03] group-hover:scale-[1.03] transition-transform duration-700 ease-out"
                   />
 
@@ -206,11 +209,11 @@ export default function About() {
           </FadeIn>
 
           <div
-            className={`grid grid-cols-1 gap-6 lg:gap-6 items-start ${
+            className={`grid grid-cols-1 gap-6 items-start ${
               LEADERS.length >= 3
-                ? 'lg:grid-cols-3'
+                ? 'md:grid-cols-2 lg:grid-cols-3'
                 : LEADERS.length === 2
-                  ? 'lg:grid-cols-2'
+                  ? 'md:grid-cols-2'
                   : ''
             }`}
           >
@@ -221,7 +224,11 @@ export default function About() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.6, delay: leaderIdx * 0.12, ease: [0.22, 1, 0.36, 1] }}
-                className="relative rounded-3xl border border-white/[0.09] hover:border-sky-400/25 transition-colors duration-300 bg-gradient-to-b from-neutral-900/75 to-[#0b0c10] p-6 sm:p-7 shadow-[0_30px_80px_rgba(0,0,0,0.6)] flex flex-col justify-between overflow-hidden"
+                className={`relative rounded-3xl border border-white/[0.09] hover:border-sky-400/25 transition-colors duration-300 bg-gradient-to-b from-neutral-900/75 to-[#0b0c10] p-6 sm:p-7 shadow-[0_30px_80px_rgba(0,0,0,0.6)] flex flex-col justify-between overflow-hidden ${
+                  LEADERS.length === 3 && leaderIdx === 2
+                    ? 'md:col-span-2 md:max-w-md md:mx-auto lg:col-span-1 lg:max-w-none w-full'
+                    : ''
+                }`}
               >
                 <div className="flex flex-col h-full">
                   {/* Top Profile Header: Studio Portrait + Name & Bio */}
@@ -229,9 +236,11 @@ export default function About() {
                     <div className="relative p-1 rounded-2xl bg-gradient-to-b from-sky-400/40 via-blue-500/15 to-white/[0.03] shadow-[0_14px_36px_rgba(0,0,0,0.5)] flex-shrink-0">
                       <div className="w-24 h-28 sm:w-28 sm:h-32 rounded-xl overflow-hidden bg-neutral-950 flex items-center justify-center">
                         {leader.photo ? (
-                          <img
+                          <SmoothImage
                             src={leader.photo}
                             alt={`${leader.name} — ${leader.role}`}
+                            eager
+                            wrapperClassName="w-full h-full"
                             className="w-full h-full object-cover object-top contrast-[1.03] hover:scale-[1.04] transition-transform duration-700"
                           />
                         ) : (

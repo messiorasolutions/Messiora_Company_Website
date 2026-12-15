@@ -218,10 +218,20 @@ export default function Services() {
           className="mb-10 sm:mb-14"
         />
 
-        {/* ── Clean 2-3-2 Bento Grid (No Images) ── */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 mb-16 sm:mb-20">
+        {/* ── Clean Responsive Grid (1-col mobile, 2-col tablet, 2-3-2 bento desktop) ── */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5 sm:gap-6 mb-16 sm:mb-20">
           {SERVICES.map((service, index) => (
-            <SpotlightServiceCard key={service.id} service={service} index={index} />
+            <SpotlightServiceCard
+              key={service.id}
+              service={{
+                ...service,
+                span:
+                  index === SERVICES.length - 1
+                    ? `md:col-span-2 lg:col-span-6`
+                    : service.span,
+              }}
+              index={index}
+            />
           ))}
         </div>
 

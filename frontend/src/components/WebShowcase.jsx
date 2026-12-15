@@ -1,14 +1,15 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { motion, useScroll } from 'framer-motion';
-import { FiExternalLink, FiLock } from 'react-icons/fi';
+import { FiExternalLink, FiLock, FiChevronLeft, FiChevronRight } from 'react-icons/fi';
 
-import skShot from '../assets/sklabaphone.com.png';
-import coupangShot from '../assets/Coupang Lanka Web.png';
-import edugateShot from '../assets/Edugate Global.png';
-import taprobaneShot from '../assets/Taprobane Cuis.png';
-import mahaviharayaShot from '../assets/Mahaviharaya.c.png';
-import sanghaShot from '../assets/Sanga.png';
-import hubShot from '../assets/hub.png';
+import skShot from '../assets/sklabaphone.com.webp';
+import coupangShot from '../assets/Coupang Lanka Web.webp';
+import edugateShot from '../assets/Edugate Global.webp';
+import taprobaneShot from '../assets/Taprobane Cuis.webp';
+import mahaviharayaShot from '../assets/Mahaviharaya.c.webp';
+import sanghaShot from '../assets/Sanga.webp';
+import hubShot from '../assets/hub.webp';
+import SmoothImage from './SmoothImage';
 
 const WEB_EXPERIENCES = [
   {
@@ -65,9 +66,11 @@ const WEB_EXPERIENCES = [
 function BrowserPreviewCard({ site, isActive }) {
   return (
     <div className="relative w-full h-full bg-neutral-950 overflow-hidden select-none flex items-center justify-center">
-      <img
+      <SmoothImage
         src={site.screenshot}
         alt={`${site.title} desktop preview`}
+        eager
+        wrapperClassName="w-full h-full"
         className="w-full h-full object-contain object-center"
         draggable={false}
       />
@@ -89,6 +92,14 @@ export default function WebShowcase() {
   const sectionRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [spreadX, setSpreadX] = useState(330);
+
+  // Preload all 7 showcase screenshots on mount so cycling is instant
+  useEffect(() => {
+    WEB_EXPERIENCES.forEach((site) => {
+      const img = new Image();
+      img.src = site.screenshot;
+    });
+  }, []);
 
   // Responsive horizontal spread for side preview cards
   useEffect(() => {
@@ -186,8 +197,8 @@ export default function WebShowcase() {
                 );
               })}
 
-              {/* Center Fixed Desktop Monitor Mockup (scales cleanly on phone & desktop) */}
-              <div className="relative z-20 w-full max-w-[330px] sm:max-w-[520px] md:max-w-[620px]">
+              {/* Center Fixed Desktop Monitor Mockup (scales cleanly on phone, tablet & desktop) */}
+              <div className="relative z-20 w-full max-w-[92vw] sm:max-w-[520px] md:max-w-[620px]">
                 {/* Monitor Bezel */}
                 <div className="rounded-2xl sm:rounded-3xl bg-gradient-to-b from-neutral-700 via-neutral-800 to-neutral-900 p-1.5 sm:p-3 shadow-[0_30px_90px_rgba(0,0,0,0.85)] border border-white/15">
                   {/* Screen Inner */}
@@ -226,22 +237,48 @@ export default function WebShowcase() {
             </div>
           </div>
 
-          {/* Quick Dot / Step Navigation for Touch & Desktop */}
-          <div className="flex items-center justify-center gap-2 mt-5 sm:mt-6">
-            {WEB_EXPERIENCES.map((site, idx) => {
-              const isActive = idx === activeIndex;
-              return (
-                <button
-                  key={site.id}
-                  type="button"
-                  onClick={() => setActiveIndex(idx)}
-                  aria-label={`View ${site.title}`}
-                  className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                    isActive ? 'w-7 bg-white' : 'w-2 bg-white/25 hover:bg-white/50'
-                  }`}
-                />
-              );
-            })}
+          {/* Quick Dot / Step Navigation + Prev/Next for Touch, Tablet & Desktop */}
+          <div className="flex items-center justify-center gap-3 mt-5 sm:mt-6">
+            <button
+              type="button"
+              onClick={() => setActiveIndex((prev) => Math.max(0, prev - 1))}
+              disabled={activeIndex === 0}
+              aria-label="Previous website"
+              className="w-8 h-8 rounded-full border border-white/15 bg-white/[0.05] hover:bg-white/15 disabled:opacity-30 flex items-center justify-center text-white transition-all cursor-pointer"
+            >
+              <FiChevronLeft size={16} />
+            </button>
+
+            <div className="flex items-center justify-center gap-1.5">
+              {WEB_EXPERIENCES.map((site, idx) => {
+                const isActive = idx === activeIndex;
+                return (
+                  <button
+                    key={site.id}
+                    type="button"
+                    onClick={() => setActiveIndex(idx)}
+                    aria-label={`View ${site.title}`}
+                    className="p-1 cursor-pointer flex items-center justify-center"
+                  >
+                    <span
+                      className={`block h-2 rounded-full transition-all duration-300 ${
+                        isActive ? 'w-7 bg-white' : 'w-2 bg-white/25 hover:bg-white/50'
+                      }`}
+                    />
+                  </button>
+                );
+              })}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setActiveIndex((prev) => Math.min(WEB_EXPERIENCES.length - 1, prev + 1))}
+              disabled={activeIndex === WEB_EXPERIENCES.length - 1}
+              aria-label="Next website"
+              className="w-8 h-8 rounded-full border border-white/15 bg-white/[0.05] hover:bg-white/15 disabled:opacity-30 flex items-center justify-center text-white transition-all cursor-pointer"
+            >
+              <FiChevronRight size={16} />
+            </button>
           </div>
         </motion.div>
       </div>

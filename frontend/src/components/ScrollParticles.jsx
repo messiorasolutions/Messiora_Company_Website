@@ -3,7 +3,7 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 
 /* ─────────────── Shape generators ─────────────── */
-const PARTICLE_COUNT = 2500;
+const PARTICLE_COUNT = 1200;
 
 function generateSphere(count, radius = 3.2) {
   const positions = new Float32Array(count * 3);
@@ -347,8 +347,9 @@ function ConnectionLines() {
 
   useFrame(() => {
     if (!lineRef.current) return;
-    // Fade lines opacity based on scroll
+    // Fade lines opacity based on scroll and hide completely once faded
     const opacity = Math.max(0, 0.16 - scrollRef.current * 0.14);
+    lineRef.current.visible = opacity > 0.005;
     lineRef.current.material.opacity = opacity;
   });
 
@@ -436,11 +437,11 @@ export default function ScrollParticles() {
       <Canvas
         camera={{ position: [0, 0, 10], fov: 60 }}
         gl={{
-          antialias: true,
+          antialias: false,
           alpha: true,
           powerPreference: 'high-performance',
         }}
-        dpr={[1, 1.5]}
+        dpr={1}
         style={{ width: '100%', height: '100%' }}
       >
         <ambientLight intensity={0.3} />

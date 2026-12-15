@@ -41,7 +41,7 @@ const Contact = () => {
       focused === name
         ? 'border-sky-400/70 shadow-[0_0_16px_rgba(56,189,248,0.14)]'
         : 'border-white/[0.09]'
-    } text-white px-3.5 py-2.5 text-sm rounded-xl focus:outline-none transition-all duration-300 placeholder:text-neutral-600`;
+    } text-white px-3.5 py-2.5 text-base sm:text-sm rounded-xl focus:outline-none transition-all duration-300 placeholder:text-neutral-600`;
 
   return (
     <div className="pt-24 sm:pt-28 pb-14 sm:pb-16 w-full bg-[#0a0a0b] text-white min-h-screen relative overflow-hidden">
@@ -68,13 +68,13 @@ const Contact = () => {
           className="mb-7"
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-          {/* Left Column: Contact Info (Slide from Left) */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 items-start">
+          {/* Left Column: Contact Info */}
           <motion.div
-            initial={{ opacity: 0, x: -60 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-5 space-y-3"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            className="md:col-span-5 space-y-3"
           >
             {/* Location */}
             <motion.div
@@ -156,12 +156,12 @@ const Contact = () => {
 
           </motion.div>
 
-          {/* Right Column: Modern Contact Form (Slide from Right) */}
+          {/* Right Column: Modern Contact Form */}
           <motion.div
-            initial={{ opacity: 0, x: 60 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-7 rounded-3xl border border-white/[0.09] bg-gradient-to-b from-neutral-900/75 to-[#0b0c10] p-5 sm:p-7 shadow-[0_30px_80px_rgba(0,0,0,0.6)] relative overflow-hidden"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            className="md:col-span-7 rounded-3xl border border-white/[0.09] bg-gradient-to-b from-neutral-900/75 to-[#0b0c10] p-5 sm:p-7 shadow-[0_30px_80px_rgba(0,0,0,0.6)] relative overflow-hidden"
           >
             <div className="pb-3.5 mb-4 border-b border-white/[0.08]">
               <h3 className="text-base font-bold !text-white">Send a Message</h3>

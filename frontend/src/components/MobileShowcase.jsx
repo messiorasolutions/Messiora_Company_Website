@@ -2,7 +2,8 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { FiArrowRight } from 'react-icons/fi';
 
-import easyautoImg from '../assets/easyauto.png';
+import easyautoImg from '../assets/easyauto.webp';
+import SmoothImage from './SmoothImage';
 
 function MobileScreenCard() {
   return (
@@ -15,9 +16,11 @@ function MobileScreenCard() {
 
       {/* Centered EASYAUTO Logo */}
       <div className="relative z-10 flex-1 flex items-center justify-center">
-        <img
+        <SmoothImage
           src={easyautoImg}
           alt="EASY AUTO"
+          showPlaceholder={false}
+          eager
           className="w-36 h-auto object-contain brightness-0 invert drop-shadow-[0_10px_28px_rgba(0,0,0,0.28)]"
           draggable={false}
         />
@@ -57,7 +60,7 @@ export default function MobileShowcase() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="relative z-20 w-[250px] sm:w-[280px] h-[460px] sm:h-[505px] rounded-[42px] bg-gradient-to-b from-neutral-600 via-neutral-800 to-neutral-900 p-[7px] shadow-[0_30px_90px_rgba(0,0,0,0.9)] border border-white/20"
+          className="relative z-20 w-[250px] max-w-[82vw] sm:w-[280px] h-[460px] sm:h-[505px] rounded-[42px] bg-gradient-to-b from-neutral-600 via-neutral-800 to-neutral-900 p-[7px] shadow-[0_30px_90px_rgba(0,0,0,0.9)] border border-white/20"
         >
           <div className="relative w-full h-full rounded-[35px] overflow-hidden bg-neutral-950 border border-black">
             {/* Dynamic Island */}

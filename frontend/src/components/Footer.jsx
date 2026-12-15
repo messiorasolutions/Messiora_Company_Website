@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { FiMail, FiPhone, FiMapPin, FiLinkedin, FiGithub, FiFacebook, FiInstagram } from 'react-icons/fi';
 import { FaTiktok } from 'react-icons/fa';
-import messioraLogo from '../assets/MESSIORA.png';
+import MessioraLogo from './MessioraLogo';
 
 const SOCIAL_LINKS = [
   { href: 'https://www.linkedin.com/company/messiora', icon: FiLinkedin, label: 'LinkedIn' },
@@ -42,12 +42,8 @@ const Footer = () => {
             }}
             className="lg:col-span-3 space-y-5"
           >
-            <Link to="/" className="inline-block group">
-              <img
-                src={messioraLogo}
-                alt="MESSIORA SOLUTIONS"
-                className="h-14 w-auto object-contain brightness-125 drop-shadow-[0_0_12px_rgba(56,189,248,0.22)] group-hover:scale-105 transition-all duration-300"
-              />
+            <Link to="/" aria-label="MESSIORA SOLUTIONS Home" className="inline-block group">
+              <MessioraLogo variant="footer" />
             </Link>
 
             <p className="text-neutral-400 text-sm leading-relaxed max-w-sm">

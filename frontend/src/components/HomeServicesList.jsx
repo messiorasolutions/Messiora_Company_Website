@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import mainVideo from '../assets/main.mp4';
@@ -161,7 +161,25 @@ function ServiceBlueprintArt({ index }) {
 
 export default function HomeServicesList() {
   const [activeIdx, setActiveIdx] = useState(0);
-  const activeService = SERVICES_LIST[activeIdx];
+  const videoRef = useRef(null);
+
+  // Pause the background video whenever it scrolls out of view to save GPU/CPU
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      },
+      { threshold: 0.1 }
+    );
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <section className="py-12 sm:py-16 lg:py-20 relative overflow-x-clip">
@@ -250,11 +268,12 @@ export default function HomeServicesList() {
           >
             <div className="relative h-60 sm:h-80 lg:h-96 w-full rounded-3xl flex items-center justify-center overflow-hidden">
               <video
+                ref={videoRef}
                 src={mainVideo}
-                autoPlay
                 loop
                 muted
                 playsInline
+                preload="metadata"
                 className="w-full h-full object-cover rounded-3xl mix-blend-screen brightness-110 contrast-125 select-none pointer-events-none"
                 style={{
                   maskImage: 'radial-gradient(ellipse 76% 74% at 50% 50%, black 38%, transparent 94%)',
