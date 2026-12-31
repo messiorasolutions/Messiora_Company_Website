@@ -4,10 +4,10 @@ import { motion } from 'framer-motion';
 import Navbar from './Navbar';
 import Footer from './Footer';
 import ScrollParticles from './ScrollParticles';
-// Seasonal Christmas overlay — set to false or remove import + <ChristmasSantaOverlay /> after December
-import ChristmasSantaOverlay from './seasonal/ChristmasSantaOverlay';
+// Seasonal New Year overlay — set to false or remove import + <NewYearOverlay /> after January
+import NewYearOverlay from './seasonal/NewYearOverlay';
 
-const SHOW_CHRISTMAS_SANTA = true;
+const SHOW_NEW_YEAR_OVERLAY = true;
 
 const Layout = () => {
     const location = useLocation();
@@ -17,7 +17,7 @@ const Layout = () => {
         <div className="min-h-screen bg-[#0a0a0b] relative overflow-x-clip">
             {/* Full-page 3D scroll-driven particles (only on home for perf) */}
             {isHome && <ScrollParticles />}
-            {SHOW_CHRISTMAS_SANTA && <ChristmasSantaOverlay />}
+            {SHOW_NEW_YEAR_OVERLAY && <NewYearOverlay />}
             <Navbar />
             <motion.main
                 key={location.pathname}

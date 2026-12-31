@@ -15,7 +15,7 @@ const PRESENCE_COUNTRIES = [
     name: 'Sri Lanka',
     role: 'Client Delivery',
     description:
-      'Delivering scalable web platforms, mobile apps, and intelligent automation systems for businesses across Sri Lanka.',
+      'Trusted technology partner supporting businesses and organizations across Sri Lanka.',
     pin: { x: 71.2, y: 58.8 },
     flag: slFlag,
   },
@@ -24,7 +24,7 @@ const PRESENCE_COUNTRIES = [
     name: 'South Korea',
     role: 'Client Delivery',
     description:
-      'Delivering enterprise platforms, POS solutions, and custom digital systems for clients and organizations in South Korea.',
+      'Partnering with businesses and organizations across South Korea to deliver reliable solutions.',
     pin: { x: 77.8, y: 44.5 },
     flag: koreaFlag,
   },
@@ -33,7 +33,7 @@ const PRESENCE_COUNTRIES = [
     name: 'Singapore',
     role: 'Client Delivery',
     description:
-      'Delivering modern web platforms and digital hospitality experiences, including Hub & Spoke Cafe, for clients in Singapore.',
+      'Working with forward-thinking clients and businesses across Singapore.',
     pin: { x: 77.8, y: 60.5 },
     flag: singaporeFlag,
     labelPlacement: 'top',
@@ -43,7 +43,7 @@ const PRESENCE_COUNTRIES = [
     name: 'Australia',
     role: 'Client Delivery',
     description:
-      'Delivering custom mobile applications and reliable digital solutions for clients in Australia.',
+      'Supporting growing businesses and international clients across Australia.',
     pin: { x: 84.5, y: 77.5 },
     flag: ausiFlag,
   },
